@@ -19,13 +19,13 @@ Food.com 레시피와 사용자 상호작용 데이터로, 사용자의 취향�
 
 ## Team
 
-팀 번호: 작성 예정
+팀 번호: 15
 
 | 이름 | 학번 | 담당 |
 |---|---|---|
 | 오현성 | 202220719 | 전처리, MinHash + LSH |
 | 장민우 | 작성 예정 | k-means, 발표 |
-| 김수빈 | 작성 예정 | Matrix factorization, 평가 |
+| 김수빈 | 202220716 | Matrix factorization, 평가 |
 
 ## Repository layout
 

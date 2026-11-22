@@ -16,9 +16,7 @@ def parse_args():
     p.add_argument("--score", "-s", type=str, default="scores_als.csv")
     return p.parse_args()
 
-def evaluate(cand, ks=(5, 10), warm_items=None):
-    if warm_items is not None:
-        cand = cand[(cand["is_pos"] == 1) | cand["cand_idx"].isin(warm_items)]
+def evaluate(cand, ks=(5, 10)):
     key = ["user_idx", "query_idx"]
     pos = cand[cand.is_pos == 1][key + ["score"]].rename(columns={"score": "pos_score"})
     neg = cand[cand.is_pos == 0].merge(pos, on=key)
@@ -39,9 +37,8 @@ def main(args: argparse.Namespace):
     # figures = resolve_path(config, "figures_dir")
     cand = pd.read_csv(processed / args.score)
     metrics_all, ranks = evaluate(cand)
-    metrics_warm, _   = evaluate(cand[(cand.is_pos == 1) | (cand.is_warm == 1)])
-    json.dump({"all": metrics_all, "warm_neg": metrics_warm}, open(tables / f"metrics_{args.score.split('.csv')[0]}.json", "w"))
-    cand = cand.merge(ranks.rename("rank"), left_on=["user_idx", "query_idx"], right_index=True)
+    json.dump({"all": metrics_all}, open(tables / f"metrics_{args.score.split('.csv')[0]}.json", "w"), indent=2)
+    cand = cand.merge(ranks.rename("pos_rank"), left_on=["user_idx", "query_idx"], right_index=True)
     cand.to_csv(tables / f"mf_eval_{args.score.split('.csv')[0]}.csv", index=False)
 
 if __name__ == "__main__":

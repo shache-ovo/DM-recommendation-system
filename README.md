@@ -129,6 +129,15 @@ python3 scripts/build_lsh.py       # 4. LSH 인덱스와 유사 레시피 표: d
 
 이후 단계의 실행 명령: 작성 예정
 
+Matrix factorization 학습과 후보 점수는 다음 스크립트로 만든다.
+
+```bash
+python3 scripts/mf_als.py --split test       # ALS 후보 점수
+python3 scripts/mf_svd.py --split test       # biased SVD 후보 점수
+```
+
+- 구현과 후보 생성 규칙: [docs/matrix_factorization.md](docs/matrix_factorization.md)
+
 ## Evaluation
 
 작성 예정

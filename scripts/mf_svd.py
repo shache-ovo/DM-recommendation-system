@@ -1,7 +1,4 @@
-import os
 import sys
-# os.environ["OPENBLAS_NUM_THREADS"] = "1"
-
 import argparse
 from pathlib import Path
 

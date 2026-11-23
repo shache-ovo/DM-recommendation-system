@@ -1,0 +1,11 @@
+# Colab 실험과 같은 설정. 최종 설정과 k는 아직 선정하지 않았다.
+seed: 42
+k_values: [5, 10, 15, 20, 30, 40, 50]
+export_k: [20, 50]
+n_init: 10
+max_iter: 300
+silhouette_sample: 2000
+top_tags: 6
+base_recipe_ids: [3471, 62, 112, 142]
+random_examples: 3
+# 수작업 태그 목록은 src/dmrec/kmeans_tags.py에 있다.

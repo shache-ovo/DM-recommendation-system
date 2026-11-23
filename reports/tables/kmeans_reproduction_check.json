@@ -1,0 +1,9 @@
+{
+  "comparison_rows": 24,
+  "matching_cluster_sizes": 24,
+  "matching_top_tags": 24,
+  "matching_random_examples": 24,
+  "score_rows": 21,
+  "all_scores_match_at_4_decimals": true,
+  "scope": "Original displayed scores and four exploratory recipes only; no substitute-accuracy claim."
+}

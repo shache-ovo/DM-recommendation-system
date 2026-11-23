@@ -13,9 +13,9 @@ Food.com 레시피와 사용자 상호작용 데이터로, 사용자의 취향�
 
 1. 전처리: 레시피의 영양·재료·태그를 파싱하고, 상호작용을 정제·필터링·분할한다.
 2. MinHash + LSH: 사용자가 좋아한 레시피와 재료 집합이 비슷한 레시피를 후보로 검색한다.
-3. k-means: 레시피를 영양 벡터로 군집화해 영양 유형을 만든다.
+3. k-means: 태그를 TF-IDF로 바꿔 레시피를 군집화하고, 같은 요리 종류의 대체 후보를 좁힌다.
 4. Matrix factorization: 사용자별 후보 레시피의 취향 점수를 계산한다.
-5. Re-ranking: 취향 점수와 건강 지표를 결합해 최종 추천 목록을 만든다.
+5. 최종 선택 계획: 같은 군집이고 칼로리 감소 조건을 만족하는 후보에서 사용자 취향 점수가 높은 레시피를 고른다. 감소 비율과 최종 군집 설정은 아직 실험 중이다.
 
 ## Team
 
@@ -43,7 +43,9 @@ requirements.txt         실행 환경
 requirements-dev.txt     검증용 비교 라이브러리
 ```
 
-k-means와 matrix factorization 코드의 위치는 담당자가 추가한다.
+k-means 실행 코드는 `scripts/kmeans_eval.py`, LSH 연결은 `scripts/kmeans_lsh.py`에 있다.
+함수는 `src/dmrec/kmeans.py`, `src/dmrec/kmeans_lsh.py`, 수작업 태그 목록은 `src/dmrec/kmeans_tags.py`에 있다.
+Colab 원본은 `notebooks/colab_kmeans_original.ipynb`에 보관했다.
 
 ## Environment/setup
 
@@ -56,6 +58,18 @@ pip install -r requirements.txt
 ```
 
 MinHash/LSH 구현을 라이브러리와 비교 검증할 때만 `pip install -r requirements-dev.txt`를 쓴다.
+
+K-means는 Python 3.12에서 확인했다. 필요한 패키지 버전은 `requirements-kmeans.txt`에 있다.
+Windows PowerShell에서는 별도 가상환경을 만들어 실행한다.
+
+```powershell
+py -3.12 -m venv .venv-kmeans
+.venv-kmeans/Scripts/python.exe -m pip install -r requirements-kmeans.txt
+.venv-kmeans/Scripts/python.exe scripts/kmeans_eval.py
+.venv-kmeans/Scripts/python.exe scripts/kmeans_lsh.py
+```
+
+아래 명령의 `python3` 대신 해당 가상환경의 Python 경로를 사용할 수 있다.
 
 ## Data sources and acquisition
 
@@ -107,17 +121,18 @@ python3 scripts/preprocess.py   # 약 30초. data/processed/ 에 산출물, repo
 | 알고리즘 | 역할 | 입력 |
 |---|---|---|
 | MinHash + LSH | 재료가 비슷한 레시피를 후보로 검색 | 레시피의 재료 집합 (Jaccard 유사도) |
-| k-means | 레시피의 영양 유형 군집화 | 영양 벡터 |
+| k-means | 같은 요리 종류의 대체 후보를 좁히기 위한 레시피 군집화 | 태그 TF-IDF, A: 음식 종류, B: 음식 종류 + 지역, C: 전체 태그 |
 | Regularized latent-factor matrix factorization (user/item bias 포함) | 사용자별 취향 점수 | 사용자-레시피 상호작용 |
 
 MinHash와 LSH는 직접 구현한다.
 
 - MinHash: 재료 이름을 정규화해 집합을 만들고 길이 128의 시그니처로 Jaccard를 추정한다. 구현, 정규화 규칙, 추정 오차는 [docs/minhash.md](docs/minhash.md)에 있다.
 - LSH: 시그니처를 band로 나눠 버킷에 넣고, 같은 버킷에 든 레시피만 후보로 삼아 정확한 Jaccard로 순위를 매긴다(b = 42, r = 3). 구현과 조회 방법은 [docs/lsh.md](docs/lsh.md), 정확한 Jaccard와 비교한 평가는 [docs/lsh_eval.md](docs/lsh_eval.md)에 있다.
+- k-means: scikit-learn의 KMeans를 적용했다. A, B, C와 k 후보를 비교하고 `recipe_id`, `recipe_idx`, 설정별 군집 번호를 내보낸다. 목적, 결과 해석과 LSH 연결 규칙은 [docs/kmeans.md](docs/kmeans.md)에 있다.
 
 ## Experiment commands/configurations
 
-모든 설정은 `configs/default.yaml`에 있고 random seed는 `seed` 값으로 고정한다.
+공통 설정은 `configs/default.yaml`, K-means 설정은 `configs/kmeans.yaml`에 있다. random seed는 42다.
 
 ```bash
 python3 -m pytest                  # 단위 테스트
@@ -127,7 +142,15 @@ python3 scripts/build_minhash.py   # 3. 재료 집합과 MinHash 시그니처: d
 python3 scripts/build_lsh.py       # 4. LSH 인덱스와 유사 레시피 표: data/processed/lsh_neighbors.csv
 ```
 
-이후 단계의 실행 명령: 작성 예정
+공유 전처리 결과의 `recipes.csv`가 있으면 전처리를 다시 실행하지 않고 K-means부터 실행할 수 있다.
+
+```bash
+python3 scripts/kmeans_eval.py     # A/B/C, k=5,10,15,20,30,40,50 비교, k=20/50 군집표 저장
+python3 scripts/kmeans_eval.py --knee-only  # 저장된 점수표에서 knee만 계산
+python3 scripts/kmeans_lsh.py      # 기존 lsh_neighbors.csv에 군집표 연결, 여섯 설정의 후보 확보율 비교
+```
+
+두 번째 명령은 `data/processed/lsh_neighbors.csv`가 필요하다. 기존 파일이 없으면 위의 MinHash, LSH 생성 단계를 먼저 실행한다.
 
 Matrix factorization 학습과 후보 점수는 다음 스크립트로 만든다.
 
@@ -151,6 +174,8 @@ python3 scripts/minhash_eval.py              # MinHash 추정 오차 표와 그�
 python3 scripts/ingredient_variants.py       # 재료 집합 만드는 방법 비교 표 (약 4분)
 python3 scripts/lsh_eval.py                  # LSH 설정별 재현율·속도 표, S-curve 그림 (약 1분 30초)
 python3 scripts/lsh_user_hit.py              # 유사 레시피를 추천 후보로 썼을 때의 정답 포함률 (약 1분 30초)
+python3 scripts/kmeans_eval.py               # K-means 점수, 군집 요약, 예시, 그래프, 군집표
+python3 scripts/kmeans_lsh.py                # 같은 군집 필터 적용 후 남는 LSH 후보 수, 기준 레시피 확보율
 ```
 
 EDA 결과 해설은 [docs/eda.md](docs/eda.md)에 있다. 나머지 표와 그림: 작성 예정
@@ -159,7 +184,7 @@ EDA 결과 해설은 [docs/eda.md](docs/eda.md)에 있다. 나머지 표와 그�
 
 [1] B. P. Majumder, S. Li, J. Ni, and J. McAuley, "Generating personalized recipes from historical user preferences," in *Proc. EMNLP*, 2019.
 
-외부 코드: 현재 없음. 사용하게 되면 출처와 license를 여기에 적는다.
+K-means는 [scikit-learn KMeans](https://scikit-learn.org/1.6/modules/generated/sklearn.cluster.KMeans.html), 태그 벡터는 TfidfVectorizer, 보조 평가는 silhouette_score를 사용했다. scikit-learn은 BSD-3-Clause 라이선스다.
 
 ## AI-use statement
 

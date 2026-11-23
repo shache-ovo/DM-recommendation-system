@@ -1,0 +1,54 @@
+{
+  "run_time_utc": "2026-11-23T09:41:33.120723+00:00",
+  "source": "local rerun of Colab experiment; not exported Colab labels",
+  "base_commit": "2d1661c94c3fcae5c59c5a65df738ba3cda7193d",
+  "working_tree_changes": true,
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.3",
+    "PyYAML": "6.0.2",
+    "threadpoolctl": "3.8.0"
+  },
+  "config": {
+    "seed": 42,
+    "k_values": [
+      5,
+      10,
+      15,
+      20,
+      30,
+      40,
+      50
+    ],
+    "export_k": [
+      20,
+      50
+    ],
+    "n_init": 10,
+    "max_iter": 300,
+    "silhouette_sample": 2000,
+    "top_tags": 6,
+    "base_recipe_ids": [
+      3471,
+      62,
+      112,
+      142
+    ],
+    "random_examples": 3
+  },
+  "threads": 1,
+  "sha256": {
+    "recipes.csv": "578a4ccb31f92ce4d62bd2bd12ff070463aa0190124c3541bd9a3f6ce47d9762",
+    "kmeans.yaml": "740a66803c7b50d68092920747b55dd90493abca0860a27c53dcaa145cf5c0cf",
+    "kmeans_tags.py": "6cd72b3638aa44e6d3d6e1cad0e006d38dd83e1c3c840adcede69de20d6fb19f",
+    "kmeans.py": "1134042ac76476a67af76b6748c933f9af8140ae50b5575c93dc1c9cc11ba279",
+    "kmeans_eval.py": "58305c6833fcb8dbc88ba20640a3d7159c2e21227fdcf87df63f8acdcd227703"
+  },
+  "recipe_count": 37818,
+  "note": "No final case or k selected. Cluster IDs are local to each case, k, and fit."
+}

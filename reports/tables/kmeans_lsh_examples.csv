@@ -1,0 +1,481 @@
+﻿variant,recipe_id,recipe_idx,neighbor_recipe_id,neighbor_recipe_idx,rank,jaccard,est_jaccard,cluster_id,neighbor_cluster_id,same_cluster,passes_filter,name,neighbor_name
+A_type_k20,62,2,92523,13442,1,0.25,0.226562,4,4,True,True,black bean  corn  and tomato salad,moroccan chickpea salad
+A_type_k20,62,2,138602,19290,2,0.230769,0.226562,4,0,False,False,black bean  corn  and tomato salad,avocado boats
+A_type_k20,62,2,42080,6178,3,0.214286,0.210938,4,4,True,True,black bean  corn  and tomato salad,black bean salad with feta
+A_type_k20,62,2,71615,10636,4,0.214286,0.203125,4,7,False,False,black bean  corn  and tomato salad,lebanese chicken marinade
+A_type_k20,62,2,276114,30038,5,0.214286,0.203125,4,4,True,True,black bean  corn  and tomato salad,easy egyptian feta salad
+A_type_k20,62,2,638,68,6,0.2,0.203125,4,7,False,False,black bean  corn  and tomato salad,baba ganouj   baba ghanoush
+A_type_k20,62,2,140618,19517,7,0.2,0.234375,4,4,True,True,black bean  corn  and tomato salad,quinoa tabouli
+A_type_k20,62,2,160892,21389,8,0.2,0.1875,4,15,False,False,black bean  corn  and tomato salad,greek spinach rice balls
+A_type_k20,62,2,289404,30885,9,0.2,0.203125,4,4,True,True,black bean  corn  and tomato salad,chickpea salad with cumin and lemon
+A_type_k20,62,2,35417,5124,10,0.1875,0.195312,4,11,False,False,black bean  corn  and tomato salad,hearty black bean soup
+A_type_k20,62,2,63400,9505,11,0.1875,0.210938,4,4,True,True,black bean  corn  and tomato salad,hearts of romaine   tomato salad
+A_type_k20,62,2,360800,34180,12,0.1875,0.1875,4,4,True,True,black bean  corn  and tomato salad,chickpea   olive salad
+A_type_k20,62,2,47755,6995,13,0.176471,0.171875,4,2,False,False,black bean  corn  and tomato salad,broiled zucchini with herbs
+A_type_k20,62,2,131988,18398,14,0.176471,0.210938,4,0,False,False,black bean  corn  and tomato salad,mediterranean kalamata hummus
+A_type_k20,62,2,138213,19234,15,0.176471,0.15625,4,4,True,True,black bean  corn  and tomato salad,fresh tomato and feta cheese salad
+A_type_k20,62,2,141796,19652,16,0.176471,0.15625,4,15,False,False,black bean  corn  and tomato salad,mujadrah   lentils and rice
+A_type_k20,62,2,17407,2080,17,0.166667,0.148438,4,0,False,False,black bean  corn  and tomato salad,oven roasted parsnips
+A_type_k20,62,2,62029,9278,18,0.166667,0.132812,4,4,True,True,black bean  corn  and tomato salad,tomato salad
+A_type_k20,62,2,90975,13224,19,0.166667,0.171875,4,4,True,True,black bean  corn  and tomato salad,the ultimate greek salad
+A_type_k20,62,2,183768,23377,20,0.166667,0.1875,4,4,True,True,black bean  corn  and tomato salad,lentil and couscous salad
+A_type_k20,112,6,3610,256,1,0.52381,0.53125,6,6,True,True,chicken and broccoli lasagna,chicken cheese lasagna
+A_type_k20,112,6,114127,16388,2,0.45,0.453125,6,18,False,False,chicken and broccoli lasagna,old fashioned chicken casserole
+A_type_k20,112,6,35752,5170,3,0.409091,0.46875,6,6,True,True,chicken and broccoli lasagna,greek pasta and beef
+A_type_k20,112,6,35779,5176,4,0.409091,0.421875,6,18,False,False,chicken and broccoli lasagna,sausage potato lasagna
+A_type_k20,112,6,41206,6018,5,0.4,0.460938,6,6,True,True,chicken and broccoli lasagna,pasta with mushroom cream sauce
+A_type_k20,112,6,90729,13184,6,0.4,0.414062,6,13,False,False,chicken and broccoli lasagna,quick ricotta and spinach pie
+A_type_k20,112,6,154273,20868,7,0.391304,0.445312,6,6,True,True,chicken and broccoli lasagna,ground beef and pasta casserole with a twist
+A_type_k20,112,6,50973,7517,8,0.388889,0.429688,6,8,False,False,chicken and broccoli lasagna,garlic onion dinner muffins
+A_type_k20,112,6,48426,7098,9,0.380952,0.414062,6,18,False,False,chicken and broccoli lasagna,souped up pork chops or chicken
+A_type_k20,112,6,50657,7468,10,0.380952,0.375,6,18,False,False,chicken and broccoli lasagna,pop up pizza casserole
+A_type_k20,112,6,99719,14433,11,0.380952,0.382812,6,15,False,False,chicken and broccoli lasagna,broccoli   rice gratin
+A_type_k20,112,6,258337,29019,12,0.380952,0.421875,6,0,False,False,chicken and broccoli lasagna,stuffed zucchini   zucchini ripieni
+A_type_k20,112,6,340357,33413,13,0.375,0.429688,6,1,False,False,chicken and broccoli lasagna,egyptian macaroni bechamel
+A_type_k20,112,6,11839,1095,14,0.37037,0.390625,6,1,False,False,chicken and broccoli lasagna,veal parmesan
+A_type_k20,112,6,26846,3660,15,0.368421,0.367188,6,18,False,False,chicken and broccoli lasagna,chicken pot pie with biscuit crust
+A_type_k20,112,6,42071,6175,16,0.368421,0.359375,6,11,False,False,chicken and broccoli lasagna,best cream of broccoli soup
+A_type_k20,112,6,43023,6303,17,0.368421,0.390625,6,6,True,True,chicken and broccoli lasagna,creamy garlic penne pasta
+A_type_k20,112,6,138221,19235,18,0.368421,0.398438,6,8,False,False,chicken and broccoli lasagna,garlic mozzarella muffins
+A_type_k20,112,6,376278,34910,19,0.368421,0.375,6,6,True,True,chicken and broccoli lasagna,penne with creamy garlic sauce
+A_type_k20,112,6,391372,35422,20,0.368421,0.398438,6,6,True,True,chicken and broccoli lasagna,shell pasta with salmon bechamel sauce
+A_type_k20,142,7,10117,829,1,0.538462,0.570312,10,12,False,False,almond fudge banana cake,best ever chocolate chip cookies
+A_type_k20,142,7,16482,1876,2,0.538462,0.570312,10,12,False,False,almond fudge banana cake,snickerdoodles  the best
+A_type_k20,142,7,48356,7086,3,0.538462,0.539062,10,12,False,False,almond fudge banana cake,soft and chewy chocolate chip cookies
+A_type_k20,142,7,53904,7966,4,0.538462,0.507812,10,12,False,False,almond fudge banana cake,chocolate walnut biscotti
+A_type_k20,142,7,55951,8274,5,0.538462,0.570312,10,12,False,False,almond fudge banana cake,nelli s choco chip cookies
+A_type_k20,142,7,142029,19681,6,0.538462,0.578125,10,12,False,False,almond fudge banana cake,big and chewy chocolate chip cookies
+A_type_k20,142,7,159273,21262,7,0.538462,0.609375,10,10,True,True,almond fudge banana cake,foolproof  one bowl banana cake
+A_type_k20,142,7,229517,27208,8,0.538462,0.554688,10,12,False,False,almond fudge banana cake,irresistible chewy white chocolate chip cookies
+A_type_k20,142,7,303771,31575,9,0.538462,0.5625,10,10,True,True,almond fudge banana cake,emergency blender cupcakes
+A_type_k20,142,7,1438,113,10,0.5,0.539062,10,12,False,False,almond fudge banana cake,ultimate chocolate chip bars
+A_type_k20,142,7,18384,2255,11,0.5,0.5,10,8,False,False,almond fudge banana cake,chocolate bread
+A_type_k20,142,7,49496,7277,12,0.5,0.53125,10,12,False,False,almond fudge banana cake,krispies chocolate chippers
+A_type_k20,142,7,70458,10497,13,0.5,0.515625,10,10,True,True,almond fudge banana cake,super rich chocolate pound cake
+A_type_k20,142,7,101309,14667,14,0.5,0.539062,10,12,False,False,almond fudge banana cake,really good peanut butter cookies
+A_type_k20,142,7,190984,23996,15,0.5,0.492188,10,12,False,False,almond fudge banana cake,chocolate chip date nut squares
+A_type_k20,142,7,195899,24388,16,0.5,0.523438,10,12,False,False,almond fudge banana cake,dad s favorite snickerdoodles
+A_type_k20,142,7,220932,26508,17,0.5,0.492188,10,12,False,False,almond fudge banana cake,jumbo chocolate chunk cookies
+A_type_k20,142,7,232685,27402,18,0.5,0.539062,10,12,False,False,almond fudge banana cake,entenmann s chocolate chip cookies
+A_type_k20,142,7,260529,29157,19,0.5,0.507812,10,12,False,False,almond fudge banana cake,lighten up whatever floats your boat brownies  32204
+A_type_k20,142,7,269713,29713,20,0.5,0.492188,10,10,True,True,almond fudge banana cake,simple chocolate cupcakes
+A_type_k20,3471,232,55459,8202,1,0.666667,0.695312,1,9,False,False,crock pot chicken parmigiana,chicken parmesan for crock pot
+A_type_k20,3471,232,42160,6187,2,0.5,0.453125,1,1,True,True,crock pot chicken parmigiana,easy eggplant  aubergine  parmesan
+A_type_k20,3471,232,278575,30194,3,0.454545,0.445312,1,-1,False,False,crock pot chicken parmigiana,creamy baked eggs for two
+A_type_k20,3471,232,347682,33647,4,0.454545,0.4375,1,6,False,False,crock pot chicken parmigiana,frittata di spaghetti  spaghetti omelet
+A_type_k20,3471,232,47690,6984,5,0.4375,0.476562,1,6,False,False,crock pot chicken parmigiana,pizza spaghetti pie
+A_type_k20,3471,232,37042,5357,6,0.428571,0.421875,1,1,True,True,crock pot chicken parmigiana,lemon basil chicken schnitzel
+A_type_k20,3471,232,46233,6757,7,0.428571,0.414062,1,-1,False,False,crock pot chicken parmigiana,mom s chicken nuggets
+A_type_k20,3471,232,54252,8035,8,0.428571,0.421875,1,1,True,True,crock pot chicken parmigiana,crunchy parmesan chicken
+A_type_k20,3471,232,27076,3703,9,0.416667,0.421875,1,2,False,False,crock pot chicken parmigiana,baked turnip  taters  low carb diabetic
+A_type_k20,3471,232,41593,6076,10,0.416667,0.375,1,0,False,False,crock pot chicken parmigiana,parmesan broccoli balls
+A_type_k20,3471,232,105012,15195,11,0.416667,0.429688,1,2,False,False,crock pot chicken parmigiana,cheesy baked parmesan tomatoes
+A_type_k20,3471,232,174923,22701,12,0.416667,0.4375,1,9,False,False,crock pot chicken parmigiana,quick chicken and wine
+A_type_k20,3471,232,456439,37004,13,0.416667,0.359375,1,2,False,False,crock pot chicken parmigiana,delicious eggplant parmesan
+A_type_k20,3471,232,42238,6195,14,0.4,0.4375,1,6,False,False,crock pot chicken parmigiana,spinach tofu manicotti
+A_type_k20,3471,232,91482,13293,15,0.4,0.445312,1,18,False,False,crock pot chicken parmigiana,greens and mozzarella casserole
+A_type_k20,3471,232,337117,33308,16,0.4,0.40625,1,1,True,True,crock pot chicken parmigiana,the everyday italian chicken parmesan
+A_type_k20,3471,232,777,79,17,0.384615,0.398438,1,18,False,False,crock pot chicken parmigiana,low fat cauliflower tomato casserole
+A_type_k20,3471,232,14396,1531,18,0.384615,0.414062,1,1,True,True,crock pot chicken parmigiana,easy ranch chicken
+A_type_k20,3471,232,62542,9363,19,0.384615,0.40625,1,-1,False,False,crock pot chicken parmigiana,baked pork chops
+A_type_k20,3471,232,167498,21919,20,0.384615,0.398438,1,1,True,True,crock pot chicken parmigiana,portabella parmesan
+A_type_k50,62,2,92523,13442,1,0.25,0.226562,3,3,True,True,black bean  corn  and tomato salad,moroccan chickpea salad
+A_type_k50,62,2,138602,19290,2,0.230769,0.226562,3,16,False,False,black bean  corn  and tomato salad,avocado boats
+A_type_k50,62,2,42080,6178,3,0.214286,0.210938,3,3,True,True,black bean  corn  and tomato salad,black bean salad with feta
+A_type_k50,62,2,71615,10636,4,0.214286,0.203125,3,37,False,False,black bean  corn  and tomato salad,lebanese chicken marinade
+A_type_k50,62,2,276114,30038,5,0.214286,0.203125,3,3,True,True,black bean  corn  and tomato salad,easy egyptian feta salad
+A_type_k50,62,2,638,68,6,0.2,0.203125,3,45,False,False,black bean  corn  and tomato salad,baba ganouj   baba ghanoush
+A_type_k50,62,2,140618,19517,7,0.2,0.234375,3,3,True,True,black bean  corn  and tomato salad,quinoa tabouli
+A_type_k50,62,2,160892,21389,8,0.2,0.1875,3,32,False,False,black bean  corn  and tomato salad,greek spinach rice balls
+A_type_k50,62,2,289404,30885,9,0.2,0.203125,3,3,True,True,black bean  corn  and tomato salad,chickpea salad with cumin and lemon
+A_type_k50,62,2,35417,5124,10,0.1875,0.195312,3,7,False,False,black bean  corn  and tomato salad,hearty black bean soup
+A_type_k50,62,2,63400,9505,11,0.1875,0.210938,3,3,True,True,black bean  corn  and tomato salad,hearts of romaine   tomato salad
+A_type_k50,62,2,360800,34180,12,0.1875,0.1875,3,3,True,True,black bean  corn  and tomato salad,chickpea   olive salad
+A_type_k50,62,2,47755,6995,13,0.176471,0.171875,3,0,False,False,black bean  corn  and tomato salad,broiled zucchini with herbs
+A_type_k50,62,2,131988,18398,14,0.176471,0.210938,3,16,False,False,black bean  corn  and tomato salad,mediterranean kalamata hummus
+A_type_k50,62,2,138213,19234,15,0.176471,0.15625,3,3,True,True,black bean  corn  and tomato salad,fresh tomato and feta cheese salad
+A_type_k50,62,2,141796,19652,16,0.176471,0.15625,3,20,False,False,black bean  corn  and tomato salad,mujadrah   lentils and rice
+A_type_k50,62,2,17407,2080,17,0.166667,0.148438,3,16,False,False,black bean  corn  and tomato salad,oven roasted parsnips
+A_type_k50,62,2,62029,9278,18,0.166667,0.132812,3,3,True,True,black bean  corn  and tomato salad,tomato salad
+A_type_k50,62,2,90975,13224,19,0.166667,0.171875,3,3,True,True,black bean  corn  and tomato salad,the ultimate greek salad
+A_type_k50,62,2,183768,23377,20,0.166667,0.1875,3,3,True,True,black bean  corn  and tomato salad,lentil and couscous salad
+A_type_k50,112,6,3610,256,1,0.52381,0.53125,49,49,True,True,chicken and broccoli lasagna,chicken cheese lasagna
+A_type_k50,112,6,114127,16388,2,0.45,0.453125,49,12,False,False,chicken and broccoli lasagna,old fashioned chicken casserole
+A_type_k50,112,6,35752,5170,3,0.409091,0.46875,49,17,False,False,chicken and broccoli lasagna,greek pasta and beef
+A_type_k50,112,6,35779,5176,4,0.409091,0.421875,49,12,False,False,chicken and broccoli lasagna,sausage potato lasagna
+A_type_k50,112,6,41206,6018,5,0.4,0.460938,49,17,False,False,chicken and broccoli lasagna,pasta with mushroom cream sauce
+A_type_k50,112,6,90729,13184,6,0.4,0.414062,49,29,False,False,chicken and broccoli lasagna,quick ricotta and spinach pie
+A_type_k50,112,6,154273,20868,7,0.391304,0.445312,49,17,False,False,chicken and broccoli lasagna,ground beef and pasta casserole with a twist
+A_type_k50,112,6,50973,7517,8,0.388889,0.429688,49,40,False,False,chicken and broccoli lasagna,garlic onion dinner muffins
+A_type_k50,112,6,48426,7098,9,0.380952,0.414062,49,12,False,False,chicken and broccoli lasagna,souped up pork chops or chicken
+A_type_k50,112,6,50657,7468,10,0.380952,0.375,49,12,False,False,chicken and broccoli lasagna,pop up pizza casserole
+A_type_k50,112,6,99719,14433,11,0.380952,0.382812,49,20,False,False,chicken and broccoli lasagna,broccoli   rice gratin
+A_type_k50,112,6,258337,29019,12,0.380952,0.421875,49,16,False,False,chicken and broccoli lasagna,stuffed zucchini   zucchini ripieni
+A_type_k50,112,6,340357,33413,13,0.375,0.429688,49,1,False,False,chicken and broccoli lasagna,egyptian macaroni bechamel
+A_type_k50,112,6,11839,1095,14,0.37037,0.390625,49,1,False,False,chicken and broccoli lasagna,veal parmesan
+A_type_k50,112,6,26846,3660,15,0.368421,0.367188,49,43,False,False,chicken and broccoli lasagna,chicken pot pie with biscuit crust
+A_type_k50,112,6,42071,6175,16,0.368421,0.359375,49,38,False,False,chicken and broccoli lasagna,best cream of broccoli soup
+A_type_k50,112,6,43023,6303,17,0.368421,0.390625,49,17,False,False,chicken and broccoli lasagna,creamy garlic penne pasta
+A_type_k50,112,6,138221,19235,18,0.368421,0.398438,49,13,False,False,chicken and broccoli lasagna,garlic mozzarella muffins
+A_type_k50,112,6,376278,34910,19,0.368421,0.375,49,17,False,False,chicken and broccoli lasagna,penne with creamy garlic sauce
+A_type_k50,112,6,391372,35422,20,0.368421,0.398438,49,17,False,False,chicken and broccoli lasagna,shell pasta with salmon bechamel sauce
+A_type_k50,142,7,10117,829,1,0.538462,0.570312,10,21,False,False,almond fudge banana cake,best ever chocolate chip cookies
+A_type_k50,142,7,16482,1876,2,0.538462,0.570312,10,24,False,False,almond fudge banana cake,snickerdoodles  the best
+A_type_k50,142,7,48356,7086,3,0.538462,0.539062,10,21,False,False,almond fudge banana cake,soft and chewy chocolate chip cookies
+A_type_k50,142,7,53904,7966,4,0.538462,0.507812,10,4,False,False,almond fudge banana cake,chocolate walnut biscotti
+A_type_k50,142,7,55951,8274,5,0.538462,0.570312,10,4,False,False,almond fudge banana cake,nelli s choco chip cookies
+A_type_k50,142,7,142029,19681,6,0.538462,0.578125,10,4,False,False,almond fudge banana cake,big and chewy chocolate chip cookies
+A_type_k50,142,7,159273,21262,7,0.538462,0.609375,10,10,True,True,almond fudge banana cake,foolproof  one bowl banana cake
+A_type_k50,142,7,229517,27208,8,0.538462,0.554688,10,4,False,False,almond fudge banana cake,irresistible chewy white chocolate chip cookies
+A_type_k50,142,7,303771,31575,9,0.538462,0.5625,10,10,True,True,almond fudge banana cake,emergency blender cupcakes
+A_type_k50,142,7,1438,113,10,0.5,0.539062,10,4,False,False,almond fudge banana cake,ultimate chocolate chip bars
+A_type_k50,142,7,18384,2255,11,0.5,0.5,10,5,False,False,almond fudge banana cake,chocolate bread
+A_type_k50,142,7,49496,7277,12,0.5,0.53125,10,21,False,False,almond fudge banana cake,krispies chocolate chippers
+A_type_k50,142,7,70458,10497,13,0.5,0.515625,10,10,True,True,almond fudge banana cake,super rich chocolate pound cake
+A_type_k50,142,7,101309,14667,14,0.5,0.539062,10,4,False,False,almond fudge banana cake,really good peanut butter cookies
+A_type_k50,142,7,190984,23996,15,0.5,0.492188,10,4,False,False,almond fudge banana cake,chocolate chip date nut squares
+A_type_k50,142,7,195899,24388,16,0.5,0.523438,10,24,False,False,almond fudge banana cake,dad s favorite snickerdoodles
+A_type_k50,142,7,220932,26508,17,0.5,0.492188,10,21,False,False,almond fudge banana cake,jumbo chocolate chunk cookies
+A_type_k50,142,7,232685,27402,18,0.5,0.539062,10,24,False,False,almond fudge banana cake,entenmann s chocolate chip cookies
+A_type_k50,142,7,260529,29157,19,0.5,0.507812,10,4,False,False,almond fudge banana cake,lighten up whatever floats your boat brownies  32204
+A_type_k50,142,7,269713,29713,20,0.5,0.492188,10,10,True,True,almond fudge banana cake,simple chocolate cupcakes
+A_type_k50,3471,232,55459,8202,1,0.666667,0.695312,1,22,False,False,crock pot chicken parmigiana,chicken parmesan for crock pot
+A_type_k50,3471,232,42160,6187,2,0.5,0.453125,1,1,True,True,crock pot chicken parmigiana,easy eggplant  aubergine  parmesan
+A_type_k50,3471,232,278575,30194,3,0.454545,0.445312,1,-1,False,False,crock pot chicken parmigiana,creamy baked eggs for two
+A_type_k50,3471,232,347682,33647,4,0.454545,0.4375,1,9,False,False,crock pot chicken parmigiana,frittata di spaghetti  spaghetti omelet
+A_type_k50,3471,232,47690,6984,5,0.4375,0.476562,1,9,False,False,crock pot chicken parmigiana,pizza spaghetti pie
+A_type_k50,3471,232,37042,5357,6,0.428571,0.421875,1,1,True,True,crock pot chicken parmigiana,lemon basil chicken schnitzel
+A_type_k50,3471,232,46233,6757,7,0.428571,0.414062,1,-1,False,False,crock pot chicken parmigiana,mom s chicken nuggets
+A_type_k50,3471,232,54252,8035,8,0.428571,0.421875,1,1,True,True,crock pot chicken parmigiana,crunchy parmesan chicken
+A_type_k50,3471,232,27076,3703,9,0.416667,0.421875,1,0,False,False,crock pot chicken parmigiana,baked turnip  taters  low carb diabetic
+A_type_k50,3471,232,41593,6076,10,0.416667,0.375,1,16,False,False,crock pot chicken parmigiana,parmesan broccoli balls
+A_type_k50,3471,232,105012,15195,11,0.416667,0.429688,1,0,False,False,crock pot chicken parmigiana,cheesy baked parmesan tomatoes
+A_type_k50,3471,232,174923,22701,12,0.416667,0.4375,1,22,False,False,crock pot chicken parmigiana,quick chicken and wine
+A_type_k50,3471,232,456439,37004,13,0.416667,0.359375,1,0,False,False,crock pot chicken parmigiana,delicious eggplant parmesan
+A_type_k50,3471,232,42238,6195,14,0.4,0.4375,1,17,False,False,crock pot chicken parmigiana,spinach tofu manicotti
+A_type_k50,3471,232,91482,13293,15,0.4,0.445312,1,12,False,False,crock pot chicken parmigiana,greens and mozzarella casserole
+A_type_k50,3471,232,337117,33308,16,0.4,0.40625,1,1,True,True,crock pot chicken parmigiana,the everyday italian chicken parmesan
+A_type_k50,3471,232,777,79,17,0.384615,0.398438,1,12,False,False,crock pot chicken parmigiana,low fat cauliflower tomato casserole
+A_type_k50,3471,232,14396,1531,18,0.384615,0.414062,1,1,True,True,crock pot chicken parmigiana,easy ranch chicken
+A_type_k50,3471,232,62542,9363,19,0.384615,0.40625,1,-1,False,False,crock pot chicken parmigiana,baked pork chops
+A_type_k50,3471,232,167498,21919,20,0.384615,0.398438,1,1,True,True,crock pot chicken parmigiana,portabella parmesan
+B_type_region_k20,62,2,92523,13442,1,0.25,0.226562,9,9,True,True,black bean  corn  and tomato salad,moroccan chickpea salad
+B_type_region_k20,62,2,138602,19290,2,0.230769,0.226562,9,4,False,False,black bean  corn  and tomato salad,avocado boats
+B_type_region_k20,62,2,42080,6178,3,0.214286,0.210938,9,9,True,True,black bean  corn  and tomato salad,black bean salad with feta
+B_type_region_k20,62,2,71615,10636,4,0.214286,0.203125,9,2,False,False,black bean  corn  and tomato salad,lebanese chicken marinade
+B_type_region_k20,62,2,276114,30038,5,0.214286,0.203125,9,9,True,True,black bean  corn  and tomato salad,easy egyptian feta salad
+B_type_region_k20,62,2,638,68,6,0.2,0.203125,9,2,False,False,black bean  corn  and tomato salad,baba ganouj   baba ghanoush
+B_type_region_k20,62,2,140618,19517,7,0.2,0.234375,9,8,False,False,black bean  corn  and tomato salad,quinoa tabouli
+B_type_region_k20,62,2,160892,21389,8,0.2,0.1875,9,4,False,False,black bean  corn  and tomato salad,greek spinach rice balls
+B_type_region_k20,62,2,289404,30885,9,0.2,0.203125,9,9,True,True,black bean  corn  and tomato salad,chickpea salad with cumin and lemon
+B_type_region_k20,62,2,35417,5124,10,0.1875,0.195312,9,5,False,False,black bean  corn  and tomato salad,hearty black bean soup
+B_type_region_k20,62,2,63400,9505,11,0.1875,0.210938,9,9,True,True,black bean  corn  and tomato salad,hearts of romaine   tomato salad
+B_type_region_k20,62,2,360800,34180,12,0.1875,0.1875,9,9,True,True,black bean  corn  and tomato salad,chickpea   olive salad
+B_type_region_k20,62,2,47755,6995,13,0.176471,0.171875,9,17,False,False,black bean  corn  and tomato salad,broiled zucchini with herbs
+B_type_region_k20,62,2,131988,18398,14,0.176471,0.210938,9,4,False,False,black bean  corn  and tomato salad,mediterranean kalamata hummus
+B_type_region_k20,62,2,138213,19234,15,0.176471,0.15625,9,9,True,True,black bean  corn  and tomato salad,fresh tomato and feta cheese salad
+B_type_region_k20,62,2,141796,19652,16,0.176471,0.15625,9,8,False,False,black bean  corn  and tomato salad,mujadrah   lentils and rice
+B_type_region_k20,62,2,17407,2080,17,0.166667,0.148438,9,4,False,False,black bean  corn  and tomato salad,oven roasted parsnips
+B_type_region_k20,62,2,62029,9278,18,0.166667,0.132812,9,9,True,True,black bean  corn  and tomato salad,tomato salad
+B_type_region_k20,62,2,90975,13224,19,0.166667,0.171875,9,9,True,True,black bean  corn  and tomato salad,the ultimate greek salad
+B_type_region_k20,62,2,183768,23377,20,0.166667,0.1875,9,9,True,True,black bean  corn  and tomato salad,lentil and couscous salad
+B_type_region_k20,112,6,3610,256,1,0.52381,0.53125,0,0,True,True,chicken and broccoli lasagna,chicken cheese lasagna
+B_type_region_k20,112,6,114127,16388,2,0.45,0.453125,0,12,False,False,chicken and broccoli lasagna,old fashioned chicken casserole
+B_type_region_k20,112,6,35752,5170,3,0.409091,0.46875,0,0,True,True,chicken and broccoli lasagna,greek pasta and beef
+B_type_region_k20,112,6,35779,5176,4,0.409091,0.421875,0,12,False,False,chicken and broccoli lasagna,sausage potato lasagna
+B_type_region_k20,112,6,41206,6018,5,0.4,0.460938,0,0,True,True,chicken and broccoli lasagna,pasta with mushroom cream sauce
+B_type_region_k20,112,6,90729,13184,6,0.4,0.414062,0,8,False,False,chicken and broccoli lasagna,quick ricotta and spinach pie
+B_type_region_k20,112,6,154273,20868,7,0.391304,0.445312,0,0,True,True,chicken and broccoli lasagna,ground beef and pasta casserole with a twist
+B_type_region_k20,112,6,50973,7517,8,0.388889,0.429688,0,6,False,False,chicken and broccoli lasagna,garlic onion dinner muffins
+B_type_region_k20,112,6,48426,7098,9,0.380952,0.414062,0,12,False,False,chicken and broccoli lasagna,souped up pork chops or chicken
+B_type_region_k20,112,6,50657,7468,10,0.380952,0.375,0,12,False,False,chicken and broccoli lasagna,pop up pizza casserole
+B_type_region_k20,112,6,99719,14433,11,0.380952,0.382812,0,17,False,False,chicken and broccoli lasagna,broccoli   rice gratin
+B_type_region_k20,112,6,258337,29019,12,0.380952,0.421875,0,4,False,False,chicken and broccoli lasagna,stuffed zucchini   zucchini ripieni
+B_type_region_k20,112,6,340357,33413,13,0.375,0.429688,0,8,False,False,chicken and broccoli lasagna,egyptian macaroni bechamel
+B_type_region_k20,112,6,11839,1095,14,0.37037,0.390625,0,5,False,False,chicken and broccoli lasagna,veal parmesan
+B_type_region_k20,112,6,26846,3660,15,0.368421,0.367188,0,12,False,False,chicken and broccoli lasagna,chicken pot pie with biscuit crust
+B_type_region_k20,112,6,42071,6175,16,0.368421,0.359375,0,14,False,False,chicken and broccoli lasagna,best cream of broccoli soup
+B_type_region_k20,112,6,43023,6303,17,0.368421,0.390625,0,0,True,True,chicken and broccoli lasagna,creamy garlic penne pasta
+B_type_region_k20,112,6,138221,19235,18,0.368421,0.398438,0,11,False,False,chicken and broccoli lasagna,garlic mozzarella muffins
+B_type_region_k20,112,6,376278,34910,19,0.368421,0.375,0,0,True,True,chicken and broccoli lasagna,penne with creamy garlic sauce
+B_type_region_k20,112,6,391372,35422,20,0.368421,0.398438,0,0,True,True,chicken and broccoli lasagna,shell pasta with salmon bechamel sauce
+B_type_region_k20,142,7,10117,829,1,0.538462,0.570312,10,19,False,False,almond fudge banana cake,best ever chocolate chip cookies
+B_type_region_k20,142,7,16482,1876,2,0.538462,0.570312,10,19,False,False,almond fudge banana cake,snickerdoodles  the best
+B_type_region_k20,142,7,48356,7086,3,0.538462,0.539062,10,19,False,False,almond fudge banana cake,soft and chewy chocolate chip cookies
+B_type_region_k20,142,7,53904,7966,4,0.538462,0.507812,10,19,False,False,almond fudge banana cake,chocolate walnut biscotti
+B_type_region_k20,142,7,55951,8274,5,0.538462,0.570312,10,19,False,False,almond fudge banana cake,nelli s choco chip cookies
+B_type_region_k20,142,7,142029,19681,6,0.538462,0.578125,10,19,False,False,almond fudge banana cake,big and chewy chocolate chip cookies
+B_type_region_k20,142,7,159273,21262,7,0.538462,0.609375,10,10,True,True,almond fudge banana cake,foolproof  one bowl banana cake
+B_type_region_k20,142,7,229517,27208,8,0.538462,0.554688,10,19,False,False,almond fudge banana cake,irresistible chewy white chocolate chip cookies
+B_type_region_k20,142,7,303771,31575,9,0.538462,0.5625,10,10,True,True,almond fudge banana cake,emergency blender cupcakes
+B_type_region_k20,142,7,1438,113,10,0.5,0.539062,10,19,False,False,almond fudge banana cake,ultimate chocolate chip bars
+B_type_region_k20,142,7,18384,2255,11,0.5,0.5,10,6,False,False,almond fudge banana cake,chocolate bread
+B_type_region_k20,142,7,49496,7277,12,0.5,0.53125,10,19,False,False,almond fudge banana cake,krispies chocolate chippers
+B_type_region_k20,142,7,70458,10497,13,0.5,0.515625,10,10,True,True,almond fudge banana cake,super rich chocolate pound cake
+B_type_region_k20,142,7,101309,14667,14,0.5,0.539062,10,19,False,False,almond fudge banana cake,really good peanut butter cookies
+B_type_region_k20,142,7,190984,23996,15,0.5,0.492188,10,19,False,False,almond fudge banana cake,chocolate chip date nut squares
+B_type_region_k20,142,7,195899,24388,16,0.5,0.523438,10,19,False,False,almond fudge banana cake,dad s favorite snickerdoodles
+B_type_region_k20,142,7,220932,26508,17,0.5,0.492188,10,19,False,False,almond fudge banana cake,jumbo chocolate chunk cookies
+B_type_region_k20,142,7,232685,27402,18,0.5,0.539062,10,19,False,False,almond fudge banana cake,entenmann s chocolate chip cookies
+B_type_region_k20,142,7,260529,29157,19,0.5,0.507812,10,19,False,False,almond fudge banana cake,lighten up whatever floats your boat brownies  32204
+B_type_region_k20,142,7,269713,29713,20,0.5,0.492188,10,10,True,True,almond fudge banana cake,simple chocolate cupcakes
+B_type_region_k20,3471,232,55459,8202,1,0.666667,0.695312,8,8,True,True,crock pot chicken parmigiana,chicken parmesan for crock pot
+B_type_region_k20,3471,232,42160,6187,2,0.5,0.453125,8,5,False,False,crock pot chicken parmigiana,easy eggplant  aubergine  parmesan
+B_type_region_k20,3471,232,278575,30194,3,0.454545,0.445312,8,-1,False,False,crock pot chicken parmigiana,creamy baked eggs for two
+B_type_region_k20,3471,232,347682,33647,4,0.454545,0.4375,8,0,False,False,crock pot chicken parmigiana,frittata di spaghetti  spaghetti omelet
+B_type_region_k20,3471,232,47690,6984,5,0.4375,0.476562,8,0,False,False,crock pot chicken parmigiana,pizza spaghetti pie
+B_type_region_k20,3471,232,37042,5357,6,0.428571,0.421875,8,3,False,False,crock pot chicken parmigiana,lemon basil chicken schnitzel
+B_type_region_k20,3471,232,46233,6757,7,0.428571,0.414062,8,-1,False,False,crock pot chicken parmigiana,mom s chicken nuggets
+B_type_region_k20,3471,232,54252,8035,8,0.428571,0.421875,8,5,False,False,crock pot chicken parmigiana,crunchy parmesan chicken
+B_type_region_k20,3471,232,27076,3703,9,0.416667,0.421875,8,17,False,False,crock pot chicken parmigiana,baked turnip  taters  low carb diabetic
+B_type_region_k20,3471,232,41593,6076,10,0.416667,0.375,8,4,False,False,crock pot chicken parmigiana,parmesan broccoli balls
+B_type_region_k20,3471,232,105012,15195,11,0.416667,0.429688,8,17,False,False,crock pot chicken parmigiana,cheesy baked parmesan tomatoes
+B_type_region_k20,3471,232,174923,22701,12,0.416667,0.4375,8,8,True,True,crock pot chicken parmigiana,quick chicken and wine
+B_type_region_k20,3471,232,456439,37004,13,0.416667,0.359375,8,8,True,True,crock pot chicken parmigiana,delicious eggplant parmesan
+B_type_region_k20,3471,232,42238,6195,14,0.4,0.4375,8,8,True,True,crock pot chicken parmigiana,spinach tofu manicotti
+B_type_region_k20,3471,232,91482,13293,15,0.4,0.445312,8,12,False,False,crock pot chicken parmigiana,greens and mozzarella casserole
+B_type_region_k20,3471,232,337117,33308,16,0.4,0.40625,8,3,False,False,crock pot chicken parmigiana,the everyday italian chicken parmesan
+B_type_region_k20,3471,232,777,79,17,0.384615,0.398438,8,12,False,False,crock pot chicken parmigiana,low fat cauliflower tomato casserole
+B_type_region_k20,3471,232,14396,1531,18,0.384615,0.414062,8,5,False,False,crock pot chicken parmigiana,easy ranch chicken
+B_type_region_k20,3471,232,62542,9363,19,0.384615,0.40625,8,-1,False,False,crock pot chicken parmigiana,baked pork chops
+B_type_region_k20,3471,232,167498,21919,20,0.384615,0.398438,8,8,True,True,crock pot chicken parmigiana,portabella parmesan
+B_type_region_k50,62,2,92523,13442,1,0.25,0.226562,5,14,False,False,black bean  corn  and tomato salad,moroccan chickpea salad
+B_type_region_k50,62,2,138602,19290,2,0.230769,0.226562,5,31,False,False,black bean  corn  and tomato salad,avocado boats
+B_type_region_k50,62,2,42080,6178,3,0.214286,0.210938,5,44,False,False,black bean  corn  and tomato salad,black bean salad with feta
+B_type_region_k50,62,2,71615,10636,4,0.214286,0.203125,5,27,False,False,black bean  corn  and tomato salad,lebanese chicken marinade
+B_type_region_k50,62,2,276114,30038,5,0.214286,0.203125,5,14,False,False,black bean  corn  and tomato salad,easy egyptian feta salad
+B_type_region_k50,62,2,638,68,6,0.2,0.203125,5,4,False,False,black bean  corn  and tomato salad,baba ganouj   baba ghanoush
+B_type_region_k50,62,2,140618,19517,7,0.2,0.234375,5,4,False,False,black bean  corn  and tomato salad,quinoa tabouli
+B_type_region_k50,62,2,160892,21389,8,0.2,0.1875,5,40,False,False,black bean  corn  and tomato salad,greek spinach rice balls
+B_type_region_k50,62,2,289404,30885,9,0.2,0.203125,5,5,True,True,black bean  corn  and tomato salad,chickpea salad with cumin and lemon
+B_type_region_k50,62,2,35417,5124,10,0.1875,0.195312,5,31,False,False,black bean  corn  and tomato salad,hearty black bean soup
+B_type_region_k50,62,2,63400,9505,11,0.1875,0.210938,5,5,True,True,black bean  corn  and tomato salad,hearts of romaine   tomato salad
+B_type_region_k50,62,2,360800,34180,12,0.1875,0.1875,5,14,False,False,black bean  corn  and tomato salad,chickpea   olive salad
+B_type_region_k50,62,2,47755,6995,13,0.176471,0.171875,5,11,False,False,black bean  corn  and tomato salad,broiled zucchini with herbs
+B_type_region_k50,62,2,131988,18398,14,0.176471,0.210938,5,42,False,False,black bean  corn  and tomato salad,mediterranean kalamata hummus
+B_type_region_k50,62,2,138213,19234,15,0.176471,0.15625,5,44,False,False,black bean  corn  and tomato salad,fresh tomato and feta cheese salad
+B_type_region_k50,62,2,141796,19652,16,0.176471,0.15625,5,40,False,False,black bean  corn  and tomato salad,mujadrah   lentils and rice
+B_type_region_k50,62,2,17407,2080,17,0.166667,0.148438,5,42,False,False,black bean  corn  and tomato salad,oven roasted parsnips
+B_type_region_k50,62,2,62029,9278,18,0.166667,0.132812,5,5,True,True,black bean  corn  and tomato salad,tomato salad
+B_type_region_k50,62,2,90975,13224,19,0.166667,0.171875,5,28,False,False,black bean  corn  and tomato salad,the ultimate greek salad
+B_type_region_k50,62,2,183768,23377,20,0.166667,0.1875,5,4,False,False,black bean  corn  and tomato salad,lentil and couscous salad
+B_type_region_k50,112,6,3610,256,1,0.52381,0.53125,13,13,True,True,chicken and broccoli lasagna,chicken cheese lasagna
+B_type_region_k50,112,6,114127,16388,2,0.45,0.453125,13,19,False,False,chicken and broccoli lasagna,old fashioned chicken casserole
+B_type_region_k50,112,6,35752,5170,3,0.409091,0.46875,13,28,False,False,chicken and broccoli lasagna,greek pasta and beef
+B_type_region_k50,112,6,35779,5176,4,0.409091,0.421875,13,32,False,False,chicken and broccoli lasagna,sausage potato lasagna
+B_type_region_k50,112,6,41206,6018,5,0.4,0.460938,13,2,False,False,chicken and broccoli lasagna,pasta with mushroom cream sauce
+B_type_region_k50,112,6,90729,13184,6,0.4,0.414062,13,47,False,False,chicken and broccoli lasagna,quick ricotta and spinach pie
+B_type_region_k50,112,6,154273,20868,7,0.391304,0.445312,13,28,False,False,chicken and broccoli lasagna,ground beef and pasta casserole with a twist
+B_type_region_k50,112,6,50973,7517,8,0.388889,0.429688,13,48,False,False,chicken and broccoli lasagna,garlic onion dinner muffins
+B_type_region_k50,112,6,48426,7098,9,0.380952,0.414062,13,19,False,False,chicken and broccoli lasagna,souped up pork chops or chicken
+B_type_region_k50,112,6,50657,7468,10,0.380952,0.375,13,19,False,False,chicken and broccoli lasagna,pop up pizza casserole
+B_type_region_k50,112,6,99719,14433,11,0.380952,0.382812,13,40,False,False,chicken and broccoli lasagna,broccoli   rice gratin
+B_type_region_k50,112,6,258337,29019,12,0.380952,0.421875,13,13,True,True,chicken and broccoli lasagna,stuffed zucchini   zucchini ripieni
+B_type_region_k50,112,6,340357,33413,13,0.375,0.429688,13,14,False,False,chicken and broccoli lasagna,egyptian macaroni bechamel
+B_type_region_k50,112,6,11839,1095,14,0.37037,0.390625,13,7,False,False,chicken and broccoli lasagna,veal parmesan
+B_type_region_k50,112,6,26846,3660,15,0.368421,0.367188,13,19,False,False,chicken and broccoli lasagna,chicken pot pie with biscuit crust
+B_type_region_k50,112,6,42071,6175,16,0.368421,0.359375,13,35,False,False,chicken and broccoli lasagna,best cream of broccoli soup
+B_type_region_k50,112,6,43023,6303,17,0.368421,0.390625,13,2,False,False,chicken and broccoli lasagna,creamy garlic penne pasta
+B_type_region_k50,112,6,138221,19235,18,0.368421,0.398438,13,17,False,False,chicken and broccoli lasagna,garlic mozzarella muffins
+B_type_region_k50,112,6,376278,34910,19,0.368421,0.375,13,2,False,False,chicken and broccoli lasagna,penne with creamy garlic sauce
+B_type_region_k50,112,6,391372,35422,20,0.368421,0.398438,13,2,False,False,chicken and broccoli lasagna,shell pasta with salmon bechamel sauce
+B_type_region_k50,142,7,10117,829,1,0.538462,0.570312,9,20,False,False,almond fudge banana cake,best ever chocolate chip cookies
+B_type_region_k50,142,7,16482,1876,2,0.538462,0.570312,9,37,False,False,almond fudge banana cake,snickerdoodles  the best
+B_type_region_k50,142,7,48356,7086,3,0.538462,0.539062,9,20,False,False,almond fudge banana cake,soft and chewy chocolate chip cookies
+B_type_region_k50,142,7,53904,7966,4,0.538462,0.507812,9,3,False,False,almond fudge banana cake,chocolate walnut biscotti
+B_type_region_k50,142,7,55951,8274,5,0.538462,0.570312,9,3,False,False,almond fudge banana cake,nelli s choco chip cookies
+B_type_region_k50,142,7,142029,19681,6,0.538462,0.578125,9,3,False,False,almond fudge banana cake,big and chewy chocolate chip cookies
+B_type_region_k50,142,7,159273,21262,7,0.538462,0.609375,9,9,True,True,almond fudge banana cake,foolproof  one bowl banana cake
+B_type_region_k50,142,7,229517,27208,8,0.538462,0.554688,9,3,False,False,almond fudge banana cake,irresistible chewy white chocolate chip cookies
+B_type_region_k50,142,7,303771,31575,9,0.538462,0.5625,9,9,True,True,almond fudge banana cake,emergency blender cupcakes
+B_type_region_k50,142,7,1438,113,10,0.5,0.539062,9,3,False,False,almond fudge banana cake,ultimate chocolate chip bars
+B_type_region_k50,142,7,18384,2255,11,0.5,0.5,9,18,False,False,almond fudge banana cake,chocolate bread
+B_type_region_k50,142,7,49496,7277,12,0.5,0.53125,9,20,False,False,almond fudge banana cake,krispies chocolate chippers
+B_type_region_k50,142,7,70458,10497,13,0.5,0.515625,9,9,True,True,almond fudge banana cake,super rich chocolate pound cake
+B_type_region_k50,142,7,101309,14667,14,0.5,0.539062,9,3,False,False,almond fudge banana cake,really good peanut butter cookies
+B_type_region_k50,142,7,190984,23996,15,0.5,0.492188,9,3,False,False,almond fudge banana cake,chocolate chip date nut squares
+B_type_region_k50,142,7,195899,24388,16,0.5,0.523438,9,37,False,False,almond fudge banana cake,dad s favorite snickerdoodles
+B_type_region_k50,142,7,220932,26508,17,0.5,0.492188,9,20,False,False,almond fudge banana cake,jumbo chocolate chunk cookies
+B_type_region_k50,142,7,232685,27402,18,0.5,0.539062,9,37,False,False,almond fudge banana cake,entenmann s chocolate chip cookies
+B_type_region_k50,142,7,260529,29157,19,0.5,0.507812,9,3,False,False,almond fudge banana cake,lighten up whatever floats your boat brownies  32204
+B_type_region_k50,142,7,269713,29713,20,0.5,0.492188,9,9,True,True,almond fudge banana cake,simple chocolate cupcakes
+B_type_region_k50,3471,232,55459,8202,1,0.666667,0.695312,13,19,False,False,crock pot chicken parmigiana,chicken parmesan for crock pot
+B_type_region_k50,3471,232,42160,6187,2,0.5,0.453125,13,32,False,False,crock pot chicken parmigiana,easy eggplant  aubergine  parmesan
+B_type_region_k50,3471,232,278575,30194,3,0.454545,0.445312,13,-1,False,False,crock pot chicken parmigiana,creamy baked eggs for two
+B_type_region_k50,3471,232,347682,33647,4,0.454545,0.4375,13,13,True,True,crock pot chicken parmigiana,frittata di spaghetti  spaghetti omelet
+B_type_region_k50,3471,232,47690,6984,5,0.4375,0.476562,13,13,True,True,crock pot chicken parmigiana,pizza spaghetti pie
+B_type_region_k50,3471,232,37042,5357,6,0.428571,0.421875,13,6,False,False,crock pot chicken parmigiana,lemon basil chicken schnitzel
+B_type_region_k50,3471,232,46233,6757,7,0.428571,0.414062,13,-1,False,False,crock pot chicken parmigiana,mom s chicken nuggets
+B_type_region_k50,3471,232,54252,8035,8,0.428571,0.421875,13,7,False,False,crock pot chicken parmigiana,crunchy parmesan chicken
+B_type_region_k50,3471,232,27076,3703,9,0.416667,0.421875,13,11,False,False,crock pot chicken parmigiana,baked turnip  taters  low carb diabetic
+B_type_region_k50,3471,232,41593,6076,10,0.416667,0.375,13,42,False,False,crock pot chicken parmigiana,parmesan broccoli balls
+B_type_region_k50,3471,232,105012,15195,11,0.416667,0.429688,13,11,False,False,crock pot chicken parmigiana,cheesy baked parmesan tomatoes
+B_type_region_k50,3471,232,174923,22701,12,0.416667,0.4375,13,19,False,False,crock pot chicken parmigiana,quick chicken and wine
+B_type_region_k50,3471,232,456439,37004,13,0.416667,0.359375,13,13,True,True,crock pot chicken parmigiana,delicious eggplant parmesan
+B_type_region_k50,3471,232,42238,6195,14,0.4,0.4375,13,4,False,False,crock pot chicken parmigiana,spinach tofu manicotti
+B_type_region_k50,3471,232,91482,13293,15,0.4,0.445312,13,19,False,False,crock pot chicken parmigiana,greens and mozzarella casserole
+B_type_region_k50,3471,232,337117,33308,16,0.4,0.40625,13,6,False,False,crock pot chicken parmigiana,the everyday italian chicken parmesan
+B_type_region_k50,3471,232,777,79,17,0.384615,0.398438,13,19,False,False,crock pot chicken parmigiana,low fat cauliflower tomato casserole
+B_type_region_k50,3471,232,14396,1531,18,0.384615,0.414062,13,7,False,False,crock pot chicken parmigiana,easy ranch chicken
+B_type_region_k50,3471,232,62542,9363,19,0.384615,0.40625,13,-1,False,False,crock pot chicken parmigiana,baked pork chops
+B_type_region_k50,3471,232,167498,21919,20,0.384615,0.398438,13,13,True,True,crock pot chicken parmigiana,portabella parmesan
+C_all_k20,62,2,92523,13442,1,0.25,0.226562,15,3,False,False,black bean  corn  and tomato salad,moroccan chickpea salad
+C_all_k20,62,2,138602,19290,2,0.230769,0.226562,15,3,False,False,black bean  corn  and tomato salad,avocado boats
+C_all_k20,62,2,42080,6178,3,0.214286,0.210938,15,15,True,True,black bean  corn  and tomato salad,black bean salad with feta
+C_all_k20,62,2,71615,10636,4,0.214286,0.203125,15,12,False,False,black bean  corn  and tomato salad,lebanese chicken marinade
+C_all_k20,62,2,276114,30038,5,0.214286,0.203125,15,15,True,True,black bean  corn  and tomato salad,easy egyptian feta salad
+C_all_k20,62,2,638,68,6,0.2,0.203125,15,3,False,False,black bean  corn  and tomato salad,baba ganouj   baba ghanoush
+C_all_k20,62,2,140618,19517,7,0.2,0.234375,15,3,False,False,black bean  corn  and tomato salad,quinoa tabouli
+C_all_k20,62,2,160892,21389,8,0.2,0.1875,15,3,False,False,black bean  corn  and tomato salad,greek spinach rice balls
+C_all_k20,62,2,289404,30885,9,0.2,0.203125,15,15,True,True,black bean  corn  and tomato salad,chickpea salad with cumin and lemon
+C_all_k20,62,2,35417,5124,10,0.1875,0.195312,15,16,False,False,black bean  corn  and tomato salad,hearty black bean soup
+C_all_k20,62,2,63400,9505,11,0.1875,0.210938,15,15,True,True,black bean  corn  and tomato salad,hearts of romaine   tomato salad
+C_all_k20,62,2,360800,34180,12,0.1875,0.1875,15,3,False,False,black bean  corn  and tomato salad,chickpea   olive salad
+C_all_k20,62,2,47755,6995,13,0.176471,0.171875,15,3,False,False,black bean  corn  and tomato salad,broiled zucchini with herbs
+C_all_k20,62,2,131988,18398,14,0.176471,0.210938,15,1,False,False,black bean  corn  and tomato salad,mediterranean kalamata hummus
+C_all_k20,62,2,138213,19234,15,0.176471,0.15625,15,15,True,True,black bean  corn  and tomato salad,fresh tomato and feta cheese salad
+C_all_k20,62,2,141796,19652,16,0.176471,0.15625,15,4,False,False,black bean  corn  and tomato salad,mujadrah   lentils and rice
+C_all_k20,62,2,17407,2080,17,0.166667,0.148438,15,2,False,False,black bean  corn  and tomato salad,oven roasted parsnips
+C_all_k20,62,2,62029,9278,18,0.166667,0.132812,15,3,False,False,black bean  corn  and tomato salad,tomato salad
+C_all_k20,62,2,90975,13224,19,0.166667,0.171875,15,15,True,True,black bean  corn  and tomato salad,the ultimate greek salad
+C_all_k20,62,2,183768,23377,20,0.166667,0.1875,15,3,False,False,black bean  corn  and tomato salad,lentil and couscous salad
+C_all_k20,112,6,3610,256,1,0.52381,0.53125,6,6,True,True,chicken and broccoli lasagna,chicken cheese lasagna
+C_all_k20,112,6,114127,16388,2,0.45,0.453125,6,9,False,False,chicken and broccoli lasagna,old fashioned chicken casserole
+C_all_k20,112,6,35752,5170,3,0.409091,0.46875,6,18,False,False,chicken and broccoli lasagna,greek pasta and beef
+C_all_k20,112,6,35779,5176,4,0.409091,0.421875,6,8,False,False,chicken and broccoli lasagna,sausage potato lasagna
+C_all_k20,112,6,41206,6018,5,0.4,0.460938,6,6,True,True,chicken and broccoli lasagna,pasta with mushroom cream sauce
+C_all_k20,112,6,90729,13184,6,0.4,0.414062,6,13,False,False,chicken and broccoli lasagna,quick ricotta and spinach pie
+C_all_k20,112,6,154273,20868,7,0.391304,0.445312,6,18,False,False,chicken and broccoli lasagna,ground beef and pasta casserole with a twist
+C_all_k20,112,6,50973,7517,8,0.388889,0.429688,6,5,False,False,chicken and broccoli lasagna,garlic onion dinner muffins
+C_all_k20,112,6,48426,7098,9,0.380952,0.414062,6,8,False,False,chicken and broccoli lasagna,souped up pork chops or chicken
+C_all_k20,112,6,50657,7468,10,0.380952,0.375,6,18,False,False,chicken and broccoli lasagna,pop up pizza casserole
+C_all_k20,112,6,99719,14433,11,0.380952,0.382812,6,4,False,False,chicken and broccoli lasagna,broccoli   rice gratin
+C_all_k20,112,6,258337,29019,12,0.380952,0.421875,6,2,False,False,chicken and broccoli lasagna,stuffed zucchini   zucchini ripieni
+C_all_k20,112,6,340357,33413,13,0.375,0.429688,6,13,False,False,chicken and broccoli lasagna,egyptian macaroni bechamel
+C_all_k20,112,6,11839,1095,14,0.37037,0.390625,6,18,False,False,chicken and broccoli lasagna,veal parmesan
+C_all_k20,112,6,26846,3660,15,0.368421,0.367188,6,9,False,False,chicken and broccoli lasagna,chicken pot pie with biscuit crust
+C_all_k20,112,6,42071,6175,16,0.368421,0.359375,6,16,False,False,chicken and broccoli lasagna,best cream of broccoli soup
+C_all_k20,112,6,43023,6303,17,0.368421,0.390625,6,6,True,True,chicken and broccoli lasagna,creamy garlic penne pasta
+C_all_k20,112,6,138221,19235,18,0.368421,0.398438,6,5,False,False,chicken and broccoli lasagna,garlic mozzarella muffins
+C_all_k20,112,6,376278,34910,19,0.368421,0.375,6,6,True,True,chicken and broccoli lasagna,penne with creamy garlic sauce
+C_all_k20,112,6,391372,35422,20,0.368421,0.398438,6,17,False,False,chicken and broccoli lasagna,shell pasta with salmon bechamel sauce
+C_all_k20,142,7,10117,829,1,0.538462,0.570312,11,7,False,False,almond fudge banana cake,best ever chocolate chip cookies
+C_all_k20,142,7,16482,1876,2,0.538462,0.570312,11,7,False,False,almond fudge banana cake,snickerdoodles  the best
+C_all_k20,142,7,48356,7086,3,0.538462,0.539062,11,7,False,False,almond fudge banana cake,soft and chewy chocolate chip cookies
+C_all_k20,142,7,53904,7966,4,0.538462,0.507812,11,7,False,False,almond fudge banana cake,chocolate walnut biscotti
+C_all_k20,142,7,55951,8274,5,0.538462,0.570312,11,7,False,False,almond fudge banana cake,nelli s choco chip cookies
+C_all_k20,142,7,142029,19681,6,0.538462,0.578125,11,7,False,False,almond fudge banana cake,big and chewy chocolate chip cookies
+C_all_k20,142,7,159273,21262,7,0.538462,0.609375,11,11,True,True,almond fudge banana cake,foolproof  one bowl banana cake
+C_all_k20,142,7,229517,27208,8,0.538462,0.554688,11,7,False,False,almond fudge banana cake,irresistible chewy white chocolate chip cookies
+C_all_k20,142,7,303771,31575,9,0.538462,0.5625,11,11,True,True,almond fudge banana cake,emergency blender cupcakes
+C_all_k20,142,7,1438,113,10,0.5,0.539062,11,7,False,False,almond fudge banana cake,ultimate chocolate chip bars
+C_all_k20,142,7,18384,2255,11,0.5,0.5,11,5,False,False,almond fudge banana cake,chocolate bread
+C_all_k20,142,7,49496,7277,12,0.5,0.53125,11,7,False,False,almond fudge banana cake,krispies chocolate chippers
+C_all_k20,142,7,70458,10497,13,0.5,0.515625,11,11,True,True,almond fudge banana cake,super rich chocolate pound cake
+C_all_k20,142,7,101309,14667,14,0.5,0.539062,11,7,False,False,almond fudge banana cake,really good peanut butter cookies
+C_all_k20,142,7,190984,23996,15,0.5,0.492188,11,7,False,False,almond fudge banana cake,chocolate chip date nut squares
+C_all_k20,142,7,195899,24388,16,0.5,0.523438,11,7,False,False,almond fudge banana cake,dad s favorite snickerdoodles
+C_all_k20,142,7,220932,26508,17,0.5,0.492188,11,7,False,False,almond fudge banana cake,jumbo chocolate chunk cookies
+C_all_k20,142,7,232685,27402,18,0.5,0.539062,11,7,False,False,almond fudge banana cake,entenmann s chocolate chip cookies
+C_all_k20,142,7,260529,29157,19,0.5,0.507812,11,7,False,False,almond fudge banana cake,lighten up whatever floats your boat brownies  32204
+C_all_k20,142,7,269713,29713,20,0.5,0.492188,11,11,True,True,almond fudge banana cake,simple chocolate cupcakes
+C_all_k20,3471,232,55459,8202,1,0.666667,0.695312,9,9,True,True,crock pot chicken parmigiana,chicken parmesan for crock pot
+C_all_k20,3471,232,42160,6187,2,0.5,0.453125,9,13,False,False,crock pot chicken parmigiana,easy eggplant  aubergine  parmesan
+C_all_k20,3471,232,278575,30194,3,0.454545,0.445312,9,10,False,False,crock pot chicken parmigiana,creamy baked eggs for two
+C_all_k20,3471,232,347682,33647,4,0.454545,0.4375,9,6,False,False,crock pot chicken parmigiana,frittata di spaghetti  spaghetti omelet
+C_all_k20,3471,232,47690,6984,5,0.4375,0.476562,9,6,False,False,crock pot chicken parmigiana,pizza spaghetti pie
+C_all_k20,3471,232,37042,5357,6,0.428571,0.421875,9,9,True,True,crock pot chicken parmigiana,lemon basil chicken schnitzel
+C_all_k20,3471,232,46233,6757,7,0.428571,0.414062,9,0,False,False,crock pot chicken parmigiana,mom s chicken nuggets
+C_all_k20,3471,232,54252,8035,8,0.428571,0.421875,9,9,True,True,crock pot chicken parmigiana,crunchy parmesan chicken
+C_all_k20,3471,232,27076,3703,9,0.416667,0.421875,9,2,False,False,crock pot chicken parmigiana,baked turnip  taters  low carb diabetic
+C_all_k20,3471,232,41593,6076,10,0.416667,0.375,9,1,False,False,crock pot chicken parmigiana,parmesan broccoli balls
+C_all_k20,3471,232,105012,15195,11,0.416667,0.429688,9,2,False,False,crock pot chicken parmigiana,cheesy baked parmesan tomatoes
+C_all_k20,3471,232,174923,22701,12,0.416667,0.4375,9,0,False,False,crock pot chicken parmigiana,quick chicken and wine
+C_all_k20,3471,232,456439,37004,13,0.416667,0.359375,9,2,False,False,crock pot chicken parmigiana,delicious eggplant parmesan
+C_all_k20,3471,232,42238,6195,14,0.4,0.4375,9,13,False,False,crock pot chicken parmigiana,spinach tofu manicotti
+C_all_k20,3471,232,91482,13293,15,0.4,0.445312,9,13,False,False,crock pot chicken parmigiana,greens and mozzarella casserole
+C_all_k20,3471,232,337117,33308,16,0.4,0.40625,9,0,False,False,crock pot chicken parmigiana,the everyday italian chicken parmesan
+C_all_k20,3471,232,777,79,17,0.384615,0.398438,9,3,False,False,crock pot chicken parmigiana,low fat cauliflower tomato casserole
+C_all_k20,3471,232,14396,1531,18,0.384615,0.414062,9,9,True,True,crock pot chicken parmigiana,easy ranch chicken
+C_all_k20,3471,232,62542,9363,19,0.384615,0.40625,9,0,False,False,crock pot chicken parmigiana,baked pork chops
+C_all_k20,3471,232,167498,21919,20,0.384615,0.398438,9,13,False,False,crock pot chicken parmigiana,portabella parmesan
+C_all_k50,62,2,92523,13442,1,0.25,0.226562,2,19,False,False,black bean  corn  and tomato salad,moroccan chickpea salad
+C_all_k50,62,2,138602,19290,2,0.230769,0.226562,2,5,False,False,black bean  corn  and tomato salad,avocado boats
+C_all_k50,62,2,42080,6178,3,0.214286,0.210938,2,37,False,False,black bean  corn  and tomato salad,black bean salad with feta
+C_all_k50,62,2,71615,10636,4,0.214286,0.203125,2,36,False,False,black bean  corn  and tomato salad,lebanese chicken marinade
+C_all_k50,62,2,276114,30038,5,0.214286,0.203125,2,2,True,True,black bean  corn  and tomato salad,easy egyptian feta salad
+C_all_k50,62,2,638,68,6,0.2,0.203125,2,38,False,False,black bean  corn  and tomato salad,baba ganouj   baba ghanoush
+C_all_k50,62,2,140618,19517,7,0.2,0.234375,2,38,False,False,black bean  corn  and tomato salad,quinoa tabouli
+C_all_k50,62,2,160892,21389,8,0.2,0.1875,2,0,False,False,black bean  corn  and tomato salad,greek spinach rice balls
+C_all_k50,62,2,289404,30885,9,0.2,0.203125,2,37,False,False,black bean  corn  and tomato salad,chickpea salad with cumin and lemon
+C_all_k50,62,2,35417,5124,10,0.1875,0.195312,2,30,False,False,black bean  corn  and tomato salad,hearty black bean soup
+C_all_k50,62,2,63400,9505,11,0.1875,0.210938,2,0,False,False,black bean  corn  and tomato salad,hearts of romaine   tomato salad
+C_all_k50,62,2,360800,34180,12,0.1875,0.1875,2,37,False,False,black bean  corn  and tomato salad,chickpea   olive salad
+C_all_k50,62,2,47755,6995,13,0.176471,0.171875,2,5,False,False,black bean  corn  and tomato salad,broiled zucchini with herbs
+C_all_k50,62,2,131988,18398,14,0.176471,0.210938,2,22,False,False,black bean  corn  and tomato salad,mediterranean kalamata hummus
+C_all_k50,62,2,138213,19234,15,0.176471,0.15625,2,2,True,True,black bean  corn  and tomato salad,fresh tomato and feta cheese salad
+C_all_k50,62,2,141796,19652,16,0.176471,0.15625,2,40,False,False,black bean  corn  and tomato salad,mujadrah   lentils and rice
+C_all_k50,62,2,17407,2080,17,0.166667,0.148438,2,42,False,False,black bean  corn  and tomato salad,oven roasted parsnips
+C_all_k50,62,2,62029,9278,18,0.166667,0.132812,2,5,False,False,black bean  corn  and tomato salad,tomato salad
+C_all_k50,62,2,90975,13224,19,0.166667,0.171875,2,37,False,False,black bean  corn  and tomato salad,the ultimate greek salad
+C_all_k50,62,2,183768,23377,20,0.166667,0.1875,2,2,True,True,black bean  corn  and tomato salad,lentil and couscous salad
+C_all_k50,112,6,3610,256,1,0.52381,0.53125,17,17,True,True,chicken and broccoli lasagna,chicken cheese lasagna
+C_all_k50,112,6,114127,16388,2,0.45,0.453125,17,24,False,False,chicken and broccoli lasagna,old fashioned chicken casserole
+C_all_k50,112,6,35752,5170,3,0.409091,0.46875,17,24,False,False,chicken and broccoli lasagna,greek pasta and beef
+C_all_k50,112,6,35779,5176,4,0.409091,0.421875,17,42,False,False,chicken and broccoli lasagna,sausage potato lasagna
+C_all_k50,112,6,41206,6018,5,0.4,0.460938,17,45,False,False,chicken and broccoli lasagna,pasta with mushroom cream sauce
+C_all_k50,112,6,90729,13184,6,0.4,0.414062,17,0,False,False,chicken and broccoli lasagna,quick ricotta and spinach pie
+C_all_k50,112,6,154273,20868,7,0.391304,0.445312,17,24,False,False,chicken and broccoli lasagna,ground beef and pasta casserole with a twist
+C_all_k50,112,6,50973,7517,8,0.388889,0.429688,17,29,False,False,chicken and broccoli lasagna,garlic onion dinner muffins
+C_all_k50,112,6,48426,7098,9,0.380952,0.414062,17,24,False,False,chicken and broccoli lasagna,souped up pork chops or chicken
+C_all_k50,112,6,50657,7468,10,0.380952,0.375,17,24,False,False,chicken and broccoli lasagna,pop up pizza casserole
+C_all_k50,112,6,99719,14433,11,0.380952,0.382812,17,40,False,False,chicken and broccoli lasagna,broccoli   rice gratin
+C_all_k50,112,6,258337,29019,12,0.380952,0.421875,17,17,True,True,chicken and broccoli lasagna,stuffed zucchini   zucchini ripieni
+C_all_k50,112,6,340357,33413,13,0.375,0.429688,17,44,False,False,chicken and broccoli lasagna,egyptian macaroni bechamel
+C_all_k50,112,6,11839,1095,14,0.37037,0.390625,17,6,False,False,chicken and broccoli lasagna,veal parmesan
+C_all_k50,112,6,26846,3660,15,0.368421,0.367188,17,24,False,False,chicken and broccoli lasagna,chicken pot pie with biscuit crust
+C_all_k50,112,6,42071,6175,16,0.368421,0.359375,17,25,False,False,chicken and broccoli lasagna,best cream of broccoli soup
+C_all_k50,112,6,43023,6303,17,0.368421,0.390625,17,45,False,False,chicken and broccoli lasagna,creamy garlic penne pasta
+C_all_k50,112,6,138221,19235,18,0.368421,0.398438,17,27,False,False,chicken and broccoli lasagna,garlic mozzarella muffins
+C_all_k50,112,6,376278,34910,19,0.368421,0.375,17,45,False,False,chicken and broccoli lasagna,penne with creamy garlic sauce
+C_all_k50,112,6,391372,35422,20,0.368421,0.398438,17,35,False,False,chicken and broccoli lasagna,shell pasta with salmon bechamel sauce
+C_all_k50,142,7,10117,829,1,0.538462,0.570312,43,9,False,False,almond fudge banana cake,best ever chocolate chip cookies
+C_all_k50,142,7,16482,1876,2,0.538462,0.570312,43,9,False,False,almond fudge banana cake,snickerdoodles  the best
+C_all_k50,142,7,48356,7086,3,0.538462,0.539062,43,9,False,False,almond fudge banana cake,soft and chewy chocolate chip cookies
+C_all_k50,142,7,53904,7966,4,0.538462,0.507812,43,9,False,False,almond fudge banana cake,chocolate walnut biscotti
+C_all_k50,142,7,55951,8274,5,0.538462,0.570312,43,9,False,False,almond fudge banana cake,nelli s choco chip cookies
+C_all_k50,142,7,142029,19681,6,0.538462,0.578125,43,9,False,False,almond fudge banana cake,big and chewy chocolate chip cookies
+C_all_k50,142,7,159273,21262,7,0.538462,0.609375,43,18,False,False,almond fudge banana cake,foolproof  one bowl banana cake
+C_all_k50,142,7,229517,27208,8,0.538462,0.554688,43,9,False,False,almond fudge banana cake,irresistible chewy white chocolate chip cookies
+C_all_k50,142,7,303771,31575,9,0.538462,0.5625,43,43,True,True,almond fudge banana cake,emergency blender cupcakes
+C_all_k50,142,7,1438,113,10,0.5,0.539062,43,33,False,False,almond fudge banana cake,ultimate chocolate chip bars
+C_all_k50,142,7,18384,2255,11,0.5,0.5,43,29,False,False,almond fudge banana cake,chocolate bread
+C_all_k50,142,7,49496,7277,12,0.5,0.53125,43,9,False,False,almond fudge banana cake,krispies chocolate chippers
+C_all_k50,142,7,70458,10497,13,0.5,0.515625,43,43,True,True,almond fudge banana cake,super rich chocolate pound cake
+C_all_k50,142,7,101309,14667,14,0.5,0.539062,43,33,False,False,almond fudge banana cake,really good peanut butter cookies
+C_all_k50,142,7,190984,23996,15,0.5,0.492188,43,33,False,False,almond fudge banana cake,chocolate chip date nut squares
+C_all_k50,142,7,195899,24388,16,0.5,0.523438,43,42,False,False,almond fudge banana cake,dad s favorite snickerdoodles
+C_all_k50,142,7,220932,26508,17,0.5,0.492188,43,9,False,False,almond fudge banana cake,jumbo chocolate chunk cookies
+C_all_k50,142,7,232685,27402,18,0.5,0.539062,43,9,False,False,almond fudge banana cake,entenmann s chocolate chip cookies
+C_all_k50,142,7,260529,29157,19,0.5,0.507812,43,9,False,False,almond fudge banana cake,lighten up whatever floats your boat brownies  32204
+C_all_k50,142,7,269713,29713,20,0.5,0.492188,43,43,True,True,almond fudge banana cake,simple chocolate cupcakes
+C_all_k50,3471,232,55459,8202,1,0.666667,0.695312,31,14,False,False,crock pot chicken parmigiana,chicken parmesan for crock pot
+C_all_k50,3471,232,42160,6187,2,0.5,0.453125,31,44,False,False,crock pot chicken parmigiana,easy eggplant  aubergine  parmesan
+C_all_k50,3471,232,278575,30194,3,0.454545,0.445312,31,41,False,False,crock pot chicken parmigiana,creamy baked eggs for two
+C_all_k50,3471,232,347682,33647,4,0.454545,0.4375,31,17,False,False,crock pot chicken parmigiana,frittata di spaghetti  spaghetti omelet
+C_all_k50,3471,232,47690,6984,5,0.4375,0.476562,31,17,False,False,crock pot chicken parmigiana,pizza spaghetti pie
+C_all_k50,3471,232,37042,5357,6,0.428571,0.421875,31,14,False,False,crock pot chicken parmigiana,lemon basil chicken schnitzel
+C_all_k50,3471,232,46233,6757,7,0.428571,0.414062,31,7,False,False,crock pot chicken parmigiana,mom s chicken nuggets
+C_all_k50,3471,232,54252,8035,8,0.428571,0.421875,31,31,True,True,crock pot chicken parmigiana,crunchy parmesan chicken
+C_all_k50,3471,232,27076,3703,9,0.416667,0.421875,31,46,False,False,crock pot chicken parmigiana,baked turnip  taters  low carb diabetic
+C_all_k50,3471,232,41593,6076,10,0.416667,0.375,31,22,False,False,crock pot chicken parmigiana,parmesan broccoli balls
+C_all_k50,3471,232,105012,15195,11,0.416667,0.429688,31,46,False,False,crock pot chicken parmigiana,cheesy baked parmesan tomatoes
+C_all_k50,3471,232,174923,22701,12,0.416667,0.4375,31,7,False,False,crock pot chicken parmigiana,quick chicken and wine
+C_all_k50,3471,232,456439,37004,13,0.416667,0.359375,31,17,False,False,crock pot chicken parmigiana,delicious eggplant parmesan
+C_all_k50,3471,232,42238,6195,14,0.4,0.4375,31,45,False,False,crock pot chicken parmigiana,spinach tofu manicotti
+C_all_k50,3471,232,91482,13293,15,0.4,0.445312,31,24,False,False,crock pot chicken parmigiana,greens and mozzarella casserole
+C_all_k50,3471,232,337117,33308,16,0.4,0.40625,31,7,False,False,crock pot chicken parmigiana,the everyday italian chicken parmesan
+C_all_k50,3471,232,777,79,17,0.384615,0.398438,31,5,False,False,crock pot chicken parmigiana,low fat cauliflower tomato casserole
+C_all_k50,3471,232,14396,1531,18,0.384615,0.414062,31,31,True,True,crock pot chicken parmigiana,easy ranch chicken
+C_all_k50,3471,232,62542,9363,19,0.384615,0.40625,31,49,False,False,crock pot chicken parmigiana,baked pork chops
+C_all_k50,3471,232,167498,21919,20,0.384615,0.398438,31,17,False,False,crock pot chicken parmigiana,portabella parmesan

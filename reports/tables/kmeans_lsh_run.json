@@ -1,0 +1,17 @@
+{
+  "calorie_drop": null,
+  "variants": [
+    "A_type_k20",
+    "A_type_k50",
+    "B_type_region_k20",
+    "B_type_region_k50",
+    "C_all_k20",
+    "C_all_k50"
+  ],
+  "sha256": {
+    "lsh_neighbors.csv": "ed07be66743ec8a965f364b16e49bde66cf38a476a08d6e3a937d6c87efbdca2",
+    "recipe_clusters.csv": "ef75f8e86734ea265aba6d319c007de5e46bbc8a972c173e2c11373aea7e2a0c",
+    "kmeans_lsh.py": "5ea77ddf8dd8824bb086be282c177c096c8c719be505fcb718a31ef05eeefd94"
+  },
+  "note": "Candidate availability only, not substitute accuracy or MF recommendation quality."
+}

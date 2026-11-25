@@ -32,7 +32,7 @@ def main(args: argparse.Namespace):
 
     users = pd.read_csv(processed / "users.csv", usecols=["user_id", "user_idx"])
     items = pd.read_csv(processed / "recipes.csv", usecols=["recipe_id", "recipe_idx"])
-    fit, query, seen = load_split(processed, args.split, users, items)
+    fit, query, seen, all_pos = load_split(processed, args.split, users, items)
 
     n_users = int(users["user_idx"].max()) + 1
     n_items = int(items["recipe_idx"].max()) + 1
@@ -53,16 +53,18 @@ def main(args: argparse.Namespace):
         random_state=config["seed"]
     )
     model.fit(user_items, show_progress=False)
-    model.save(processed / f"als_model_{tag}.npz")
+    model.save(processed / f"model_{tag}.npz")
 
     lsh = pd.read_csv(processed / "lsh_neighbors.csv", 
                                 usecols=["recipe_idx", "neighbor_recipe_idx", "rank", "jaccard",])
-    lsh = lsh.rename(columns={"rank": "neighbor_rank"})
     
-    cand = build_candidates(query, lsh, seen)
+    cand = build_candidates(
+        query, lsh, seen, all_pos, fit, n_items,
+        n_neg=config["lsh"]["neighbors_top_n"]-5, pop_exp=0.75, seed=config["seed"],
+    )
     cand["score"] = np.sum(
-        model.user_factors[cand["user_idx"]]
-        * model.item_factors[cand["cand_idx"]],
+        model.user_factors[cand["user_idx"]] *
+        model.item_factors[cand["cand_idx"]],
         axis=1,
     )
     
@@ -75,7 +77,7 @@ def main(args: argparse.Namespace):
         cand.groupby(["user_idx", "query_idx"]).cumcount() + 1
     )
     
-    cand = cand[["user_idx", "query_idx", "cand_idx", "score", "rank", "jaccard", "is_pos", "neighbor_rank"]]
+    cand = cand[["user_idx", "query_idx", "cand_idx", "score", "rank", "jaccard", "is_pos", "neighbor_rank", "cand_type"]]
     cand.to_csv(processed / f"scores_{tag}.csv", index=False)
 
 

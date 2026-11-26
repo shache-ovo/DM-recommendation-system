@@ -60,7 +60,7 @@ def main() -> None:
     config = load_config()
     tables = REPO_ROOT / "reports" / "tables"
     figures = resolve_path(config, "figures_dir")
-    results, n_queries, n_neg = load_results(tables)
+    results, n_queries, n_neg = load_results(tables / "MF")
     figures.mkdir(parents=True, exist_ok=True)
 
     fig, axes = plt.subplots(2, 2, figsize=(12, 7), sharey=True)

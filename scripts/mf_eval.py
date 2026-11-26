@@ -41,7 +41,7 @@ def main(args):
     processed = resolve_path(config, "processed_dir")
     tables = REPO_ROOT / "reports" / "tables"
     name = Path(args.score).stem
-    cand = pd.read_csv(processed / args.score)
+    cand = pd.read_csv(processed / "MF" /args.score)
     required = {"user_idx", "query_idx", "score", "is_pos", "cand_type"}
     missing = required.difference(cand.columns)
     if missing:
@@ -76,13 +76,17 @@ def main(args):
     if any(not ranks[t].index.equals(expected_queries) for t in ranks):
         raise ValueError("Candidate types do not contain the same query set")
 
+    mf_table_path = tables / "MF"
+    mf_table_path.mkdir(parents=True, exist_ok=True)
+
     result["chance"] = {"AUC": 0.5, "MRR": float(np.mean(1 / np.arange(1, n_neg + 2))),
                         **{f"HR@{k}": min(k, n_neg + 1) / (n_neg + 1) for k in ks}}
-    with (tables / f"metrics_{name}.json").open("w") as f:
+    with (mf_table_path / f"metrics_{name}.json").open("w") as f:
         json.dump(result, f, indent=2)
 
     r = pd.DataFrame({f"rank_{t}": ranks[t] for t in ranks}).reset_index()
-    r.to_csv(tables / f"mf_eval_{name}.csv", index=False)
+    
+    r.to_csv(mf_table_path / f"mf_eval_{name}.csv", index=False)
 
 if __name__ == "__main__":
     main(parse_args())

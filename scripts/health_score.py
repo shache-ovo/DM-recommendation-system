@@ -10,7 +10,6 @@ from __future__ import annotations
 import sys
 import argparse
 from pathlib import Path
-from typing import Iterable
 
 import pandas as pd
 
@@ -24,22 +23,12 @@ from dmrec.config import load_config, resolve_path
 DV = {"fat": 78.0, "sugar": 50.0, "sodium": 2.3,
       "protein": 50.0, "satfat": 20.0, "carb": 275.0}
 CANDIDATE_TYPES = ("lsh", "rand", "pop")
+LIST_KEYS = ["user_idx", "query_idx", "cand_type"]
 
 def parse_args():
     p = argparse.ArgumentParser(description="건강지표 추가")
     p.add_argument("--input", "-i", type=str, default="scores_als.csv")
     return p.parse_args()
-
-
-def h1_calories_rank(nutrition: Iterable[object] | pd.Series) -> pd.Series:
-    calories = pd.to_numeric(nutrition["calories"], errors="coerce")
-    return calories.rank(method="average", ascending=True)
-
-def h1_percentile(nutrition: Iterable[object] | pd.Series) -> pd.Series:
-    calories = pd.to_numeric(nutrition["calories"], errors="coerce")
-    pct = calories.rank(method="average", ascending=True, pct=True)
-    return (1.0 - pct) * 100.0
-
 
 def h2_protein_density(nutrition: pd.DataFrame) -> pd.Series:
     """100 kcal당 단백질 밀도"""
@@ -47,11 +36,6 @@ def h2_protein_density(nutrition: pd.DataFrame) -> pd.Series:
     protein_pdv = pd.to_numeric(nutrition["protein_pdv"], errors="coerce")
     protein_g = DV["protein"] * (protein_pdv / 100.0)
     return (protein_g * 100.0 / calories).where(calories > 0)
-
-def h2_percentile(nutrition: pd.DataFrame) -> pd.Series:
-    density = h2_protein_density(nutrition)
-    return density.rank(method="average", ascending=True, pct=True) * 100.0
-
 
 def h3_lim_score(nutrition: pd.DataFrame) -> pd.Series:
     """
@@ -68,10 +52,39 @@ def h3_lim_score(nutrition: pd.DataFrame) -> pd.Series:
     )
     return pdv_per_100kcal.mean(axis=1, skipna=False).where(calories > 0)
 
-def h3_percentile(nutrition: pd.DataFrame) -> pd.Series:
-    lim = h3_lim_score(nutrition)
-    return (1.0 - lim.rank(method="average", ascending=True, pct=True)) * 100.0
 
+def score_health(cand: pd.DataFrame) -> pd.DataFrame:
+    grouped = cand.groupby(LIST_KEYS, sort=False)
+    scored = cand.copy()
+    
+    calories = pd.to_numeric(cand["calories"], errors="coerce")
+    h1_rank = (calories.groupby([cand[key] for key in LIST_KEYS])
+                        .rank( method="average", ascending=True))
+    h1_pct_rank = (calories.groupby([cand[key] for key in LIST_KEYS])
+                            .rank( method="average", ascending=True, pct=True))
+    scored["h1_calories_rank"] = h1_rank
+    scored["h1_percentile"] = (1.0 - h1_pct_rank) * 100.0
+
+    cand["h2_protein_density"] = h2_protein_density(cand)
+    cand["h3_lim_score"] = h3_lim_score(cand)
+    
+    grouped = cand.groupby(LIST_KEYS, sort=False)
+    scored["h2_protein_density"] = cand["h2_protein_density"]
+    scored["h2_percentile"] = grouped["h2_protein_density"].rank(
+        method="average", ascending=True, pct=True
+    ) * 100.0
+    scored["h3_lim_score"] = cand["h3_lim_score"]
+    h3_pct_rank = grouped["h3_lim_score"].rank(
+        method="average", ascending=True, pct=True
+    )
+    scored["h3_percentile"] = (1.0 - h3_pct_rank) * 100.0
+    
+    scored = scored.drop(columns=["fat_pdv","sugar_pdv","sodium_pdv","protein_pdv","satfat_pdv","carb_pdv"])
+    
+    return scored.sort_values(
+        ["cand_type", "user_idx", "query_idx", "cand_idx"],
+        ascending=True,
+    )
 
 def main(args: argparse) -> int:
     config = load_config()
@@ -81,6 +94,7 @@ def main(args: argparse) -> int:
                           usecols=["recipe_idx","calories","total_fat","sugar",
                                    "sodium","protein","saturated_fat","carbohydrates"])
     recipes = recipes.rename(columns={
+        "recipe_idx": "cand_idx",
         "total_fat": "fat_pdv",
         "sugar": "sugar_pdv",
         "sodium": "sodium_pdv",
@@ -89,27 +103,22 @@ def main(args: argparse) -> int:
         "carbohydrates": "carb_pdv",
     })
     
-    neighbors = pd.read_csv(processed / "MF" / args.input, usecols=["cand_idx", "cand_type"])
-    neighbors = neighbors.rename(columns={"cand_idx": "recipe_idx"})
-    
-    cand = recipes.merge(neighbors, on="recipe_idx").drop_duplicates(
-        subset=["recipe_idx", "cand_type"]
+    cand = pd.read_csv(
+        processed / "MF" / args.input,
+        usecols=["user_idx", "query_idx", "cand_idx", "cand_type"],
     )
+    
+    positive = cand.loc[cand["cand_type"] == "pos"]
+    negatives = cand.loc[cand["cand_type"].isin(CANDIDATE_TYPES)]
+    positive_by_type = [
+        positive.assign(cand_type=candidate_type)
+        for candidate_type in CANDIDATE_TYPES
+    ]
+    cand = pd.concat([negatives, *positive_by_type], ignore_index=True)
 
-    scored = cand[["recipe_idx", "cand_type"]].copy()
-    for _, group in cand.groupby("cand_type", sort=False):
-        idx = group.index
-        scored.loc[idx, "h1_calories_rank"] =   h1_calories_rank(group)
-        scored.loc[idx, "h1_percentile"] =      h1_percentile(group)
-        scored.loc[idx, "h2_protein_density"] = h2_protein_density(group)
-        scored.loc[idx, "h2_percentile"] =      h2_percentile(group)
-        scored.loc[idx, "h3_lim_score"] =       h3_lim_score(group)
-        scored.loc[idx, "h3_percentile"] =      h3_percentile(group)
+    cand = cand.merge(recipes, on="cand_idx")
     
-    scored = scored.sort_values(
-        ["cand_type", "recipe_idx"],
-        ascending=[True, True],
-    )
+    scored = score_health(cand)
     
     eval_path = processed / "evaluate"
     eval_path.mkdir(parents=True, exist_ok=True)

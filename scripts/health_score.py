@@ -63,23 +63,23 @@ def score_health(cand: pd.DataFrame) -> pd.DataFrame:
     h1_pct_rank = (calories.groupby([cand[key] for key in LIST_KEYS])
                             .rank( method="average", ascending=True, pct=True))
     scored["h1_calories_rank"] = h1_rank
-    scored["h1_percentile"] = (1.0 - h1_pct_rank) * 100.0
+    scored["h1_pct"] = (1.0 - h1_pct_rank)
 
     cand["h2_protein_density"] = h2_protein_density(cand)
     cand["h3_lim_score"] = h3_lim_score(cand)
     
     grouped = cand.groupby(LIST_KEYS, sort=False)
     scored["h2_protein_density"] = cand["h2_protein_density"]
-    scored["h2_percentile"] = grouped["h2_protein_density"].rank(
+    scored["h2_pct"] = grouped["h2_protein_density"].rank(
         method="average", ascending=True, pct=True
-    ) * 100.0
+    )
     scored["h3_lim_score"] = cand["h3_lim_score"]
     h3_pct_rank = grouped["h3_lim_score"].rank(
         method="average", ascending=True, pct=True
     )
-    scored["h3_percentile"] = (1.0 - h3_pct_rank) * 100.0
+    scored["h3_pct"] = (1.0 - h3_pct_rank)
     
-    scored = scored.drop(columns=["fat_pdv","sugar_pdv","sodium_pdv","protein_pdv","satfat_pdv","carb_pdv"])
+    scored = scored.drop(columns=["calories","fat_pdv","sugar_pdv","sodium_pdv","protein_pdv","satfat_pdv","carb_pdv"])
     
     return scored.sort_values(
         ["cand_type", "user_idx", "query_idx", "cand_idx"],

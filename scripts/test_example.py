@@ -22,7 +22,7 @@ def parse_args():
     p.add_argument("--model", default="als")
     p.add_argument("--cand-type", default="lsh")
     p.add_argument("--mode", default="mix")
-    p.add_argument("--lam", type=float, default=0.7)
+    p.add_argument("--lam", type=float, default=0.4)
     p.add_argument("--cluster", default="C", choices=list(CLUSTER_MAP))
     p.add_argument("--how", default="soft", choices=["hard", "soft"])
     p.add_argument("--gamma", type=float, default=0.6)
@@ -63,11 +63,11 @@ def main(a):
     names = dict(zip(rec[a.id_col].astype(int), rec[a.name_col].astype(str)))
 
     pool = pool.sort_values(KEY + ["cand_idx"], kind="stable")
-    keys = pool[KEY].drop_duplicates().merge(qh[KEY], on=KEY)  # query 건강값이 있는 리스트만
+    keys = pool[KEY].drop_duplicates().merge(qh[KEY], on=KEY) 
     sample = keys.sample(min(a.n, len(keys)), random_state=a.seed)
     sub = pool.merge(sample, on=KEY)
     cluster = CLUSTER_MAP[a.cluster]
-    mode = a.mode if a.mode in H_NAMES + ["mix"] else None  # 그 외는 가중치를 직접 넣어 확장
+    mode = a.mode if a.mode in H_NAMES + ["mix"] else None
 
     for key, g in sub.groupby(KEY, sort=False):
         g = g.dropna(subset=["T", *H_NAMES]).reset_index(drop=True)

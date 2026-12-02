@@ -71,16 +71,11 @@ DEFAULT_CL = [
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--score", "-s", nargs="+", default=["scores_als.csv", "scores_svd.csv"])
+    p.add_argument("--score", "-s", nargs="+", default=["scores_als.csv"])
     p.add_argument("--health", default="health_score.csv")
     p.add_argument("--clusters", default="recipe_clusters.csv")
     p.add_argument("--k", type=int, default=K)
     p.add_argument("--gamma", type=float, default=0.4, help="soft 군집 보너스")
-    p.add_argument("--min-taste", type=float, default=0.6)
-    p.add_argument("--max-zero", type=float, default=0.2,
-                   help="추천이 0개인 리스트 비율 상한 (선택 시)")
-    p.add_argument("--select-y", default="win_all")
-    p.add_argument("--select-type", default="lsh", choices=["lsh", "rand", "pop", "all"],)
     p.add_argument("--report-taste", type=float, default=0.7)
     p.add_argument("--output", type=Path, default=None)
     return p.parse_args()
@@ -249,16 +244,6 @@ def sweep(cand, query_health, model, score_col="score",
     return pd.DataFrame(rows)
 
 
-def pick_setting(res: pd.DataFrame, min_taste=0.8, max_zero=0.05, y="win_all"):
-    """모델·cand_type·cluster 별로 [취향 유지, 채움, 어느 지표도 악화 없음(gain_min>0)]
-    조건을 만족하는 설정 중 y 최대."""
-    ok = res[(res["taste_ret"] >= min_taste) & ((1 - res["coverage"]) <= max_zero)
-             & (res["gain_min"] > 0)].dropna(subset=[y])
-    if ok.empty:
-        return ok
-    return ok.loc[ok.groupby(["model", "cand_type", "cluster"], sort=False)[y].idxmax()]
-
-
 def at_taste(res: pd.DataFrame, target=0.9):
     """mode 를 같은 취향 수준에서 비교: taste_ret >= target 을 만족하는 가장 큰 λ 지점."""
     ok = res[res["taste_ret"] >= target]
@@ -319,19 +304,6 @@ def main(args):
 
     # 같은 취향 수준에서의 mode 비교표 (in-sample / held-out 확인용)
     at_taste(res, args.report_taste).to_csv(out / "reranking_at_taste.csv", index=False)
-
-    sel = res if args.select_type == "all" else res[res["cand_type"] == args.select_type]
-    selected = pick_setting(sel, min_taste=args.min_taste, max_zero=args.max_zero,
-                            y=args.select_y)
-    if selected.empty:
-        warnings.warn("선택 조건(taste/zero/gain_min>0)을 만족하는 설정이 없다. "
-                      "--min-taste 를 낮추거나 sweep 결과를 확인할 것")
-    selected.to_csv(out / "reranking_best.csv", index=False)
-    (out / "reranking_best.json").write_text(
-        json.dumps(selected.astype(object).where(selected.notna(), None)
-                   .to_dict(orient="records"), ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8")
-    print(f"saved -> {out}")
     
     s = res[(res.cand_type == "lsh") & (res["mode"] == "mix")
             & (res.model == "als") & (res.lam == 0.5)]

@@ -129,6 +129,9 @@ MinHash와 LSH는 직접 구현한다.
 - MinHash: 재료 이름을 정규화해 집합을 만들고 길이 128의 시그니처로 Jaccard를 추정한다. 구현, 정규화 규칙, 추정 오차는 [docs/minhash.md](docs/minhash.md)에 있다.
 - LSH: 시그니처를 band로 나눠 버킷에 넣고, 같은 버킷에 든 레시피만 후보로 삼아 정확한 Jaccard로 순위를 매긴다(b = 42, r = 3). 구현과 조회 방법은 [docs/lsh.md](docs/lsh.md), 정확한 Jaccard와 비교한 평가는 [docs/lsh_eval.md](docs/lsh_eval.md)에 있다.
 - k-means: scikit-learn의 KMeans를 적용했다. A, B, C와 k 후보를 비교하고 `recipe_id`, `recipe_idx`, 설정별 군집 번호를 내보낸다. 목적, 결과 해석과 LSH 연결 규칙은 [docs/kmeans.md](docs/kmeans.md)에 있다.
+- matrix factorization: implicit, surprise library를 사용했다. 자세한 방식은 [docs/matrix_factorization.md](docs/matrix_factorization.md)에 있다.
+- health score: 칼로리 순위, 단백질 밀도, 제한 영양소 밀도를 계산한다. 자세한 방식은 [docs/health_score.md](docs/health_score.md)에 있다.
+- final evaluation: MF 점수와 health score를 합산해 후보를 재정렬하고, cluster 필터를 적용한 뒤, 최종 추천을 고른다. 자세한 방식은 [docs/final_evaluation.md](docs/final_evaluation.md)에 있다.
 
 ## Experiment commands/configurations
 
@@ -159,11 +162,19 @@ python3 scripts/mf_als.py --split test       # ALS 후보 점수
 python3 scripts/mf_svd.py --split test       # biased SVD 후보 점수
 ```
 
-- 구현과 후보 생성 규칙: [docs/matrix_factorization.md](docs/matrix_factorization.md)
-
 ## Evaluation
 
-작성 예정
+```bash
+python3 scripts/health_score.py     # 후보 레시피별 health score 계산
+python3 scripts/evaluation.py       # MF + health score + clustering
+python3 scripts/test_example.py     # evaluation 설정으로 추천 결과 확인
+```
+
+health score는 총 3가지를 사용한다. (1) 칼로리 순위, (2) 단백질 밀도, (3) 제한 영양소 밀도. 
+
+전체 evaluation은 `scripts/evaluation.py`에서 수행한다. 후보 레시피를 MF 점수와 health score로 재정렬하고, 같은 군집 필터를 적용한 뒤, 추천 리스트의 취향 유지율, 채움률 등을 계산한다. 설정별 결과는 `reports/tables/reranking_sweep.csv`에 저장된다.
+
+
 
 ## Reproducing tables/figures
 
@@ -176,6 +187,9 @@ python3 scripts/lsh_eval.py                  # LSH 설정별 재현율·속도 �
 python3 scripts/lsh_user_hit.py              # 유사 레시피를 추천 후보로 썼을 때의 정답 포함률 (약 1분 30초)
 python3 scripts/kmeans_eval.py               # K-means 점수, 군집 요약, 예시, 그래프, 군집표
 python3 scripts/kmeans_lsh.py                # 같은 군집 필터 적용 후 남는 LSH 후보 수, 기준 레시피 확보율
+python3 scripts/mf_eval.py                   # MF 평가
+python3 scripts/mf_plot.py                   # 그래프
+python3 scripts/evaluation_plot.py           # clustering, λ 변화에 따른 취향-건강 trade-off
 ```
 
 EDA 결과 해설은 [docs/eda.md](docs/eda.md)에 있다. 나머지 표와 그림: 작성 예정
@@ -185,6 +199,8 @@ EDA 결과 해설은 [docs/eda.md](docs/eda.md)에 있다. 나머지 표와 그�
 [1] B. P. Majumder, S. Li, J. Ni, and J. McAuley, "Generating personalized recipes from historical user preferences," in *Proc. EMNLP*, 2019.
 
 K-means는 [scikit-learn KMeans](https://scikit-learn.org/1.6/modules/generated/sklearn.cluster.KMeans.html), 태그 벡터는 TfidfVectorizer, 보조 평가는 silhouette_score를 사용했다. scikit-learn은 BSD-3-Clause 라이선스다.
+
+[2] A. Drewnowski, “The Nutrient Rich Foods Index helps to identify healthy, affordable foods,” The American Journal of Clinical Nutrition, vol. 91, no. 4, pp. 1095S–1101S, Apr. 2010, doi: 10.3945/ajcn.2010.28450D. 
 
 ## AI-use statement
 

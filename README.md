@@ -237,8 +237,8 @@ python3 scripts/evaluation_plot.py           # clustering, λ 변화에 따른 �
 
 ## AI-use statement
 
-본 팀은 2026년 11월 11일~12월 4일 동안 데이터 전처리, MinHash + LSH 알고리즘 구현, 원격 repository 파일 구조 설계, matrix factorization evaluation 및 plot, 전체 평가, 각자 작성한 보고서들의 결합 초안 생성을 위해 Anthropic Claude(Opus 5.5)를 사용함. 
+본 팀은 2026년 11월 11일~12월 4일 동안 데이터 전처리, MinHash + LSH 알고리즘 구현, 원격 repository 파일 구조 설계, 기존 k-means 코드 정리와 결과 검토, matrix factorization evaluation 및 plot, 전체 평가, 각자 작성한 보고서들의 결합 초안 생성을 위해 Anthropic Claude(Opus 5.5)를 사용함.
 
-도움받은 부분은 src/dmrec/의 전처리·MinHash·LSH code, 관련 scripts/·tests/·docs/,  mf_eval/plot, evaluation/plot code, 데이터 체크섬 재확인, 보고서의 결합 초안임.
+도움받은 부분은 src/dmrec/의 전처리·MinHash·LSH code·k-means, 관련 scripts/·tests/·docs/, mf_eval/plot, evaluation/plot code, 데이터 체크섬 재확인, 보고서의 결합 초안임.
 
 자신의 컴퓨터에서 스크립트와 테스트 재실행, code와 문서의 수동 검토, 보고서 수치와 reports/tables/ 대조를 통해 출력을 검증함. 제출한 작업에 대한 책임은 본 팀에 있음.

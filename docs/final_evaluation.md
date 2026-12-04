@@ -76,29 +76,29 @@ reports/figures/tradeoff_cluster_lsh_gain_mean.png
 
 | 사용자 | Query 음식 | MF only | Mix | Mix+C/soft |
 |---:|---|---|---|---|
-| 7488 | honey mustard tilapia |  honeybutter pork tenderloin |  parmesan acorn squash |  pecan coated salmon fillet |
-|  |  |  parmesan acorn squash |  honeybutter pork tenderloin |  parmesan acorn squash |
-|  |  |  baked cherry tomatoes with parmesan topping |  baked cherry tomatoes with parmesan topping |  honeybutter pork tenderloin |
-|  |  |  parslied new potatoes |  parslied new potatoes |  baked cherry tomatoes with parmesan topping |
-|  |  |  crispy parmesan potatoes |  barefoot contessa s parmesan chicken |  parslied new potatoes |
-| 8019 | crumb topped banana muffins |  easy banana muffins |  easy banana muffins |  easy banana muffins |
-|  |  |  quick sour cream coffee cake |  banana oat muffins |  banana oat muffins |
-|  |  |  banana oat muffins |  quick sour cream coffee cake |  quick sour cream coffee cake |
-|  |  |  banana streusel muffins |  apple sour cream cake |  banana streusel muffins |
-|  |  |  apple sour cream cake |  banana streusel muffins |  bananalicious banana muffins |
-| 10628 | uncle bill s whipped shortbread cookies |  lennie s special shortbread |  lennie s special shortbread |  lennie s special shortbread |
-|  |  |  silky vanilla butter frosting |  3 ingredient melt in your mouth shortbread cookies |  3 ingredient melt in your mouth shortbread cookies |
-|  |  |  3 ingredient melt in your mouth shortbread cookies |  silky vanilla butter frosting |  chocolate dipped shortbread cookies |
-|  |  |  chocolate dipped shortbread cookies |  chocolate dipped shortbread cookies |  nutmeg meltaways |
-|  |  |  old fashioned frosting |  no roll pie crust dough |  italian butter cookies |
-| 11898 | nestle toll house walnut pie aka black cat pie |  world s best chocolate chip cookies |  world s best chocolate chip cookies |  nestle toll house chocolate chip pie |
-|  |  |  clementine s oatmeal chocolate chip cookies |  clementine s oatmeal chocolate chip cookies |  cranberry nut dessert |
-|  |  |  ghirardelli s ultimate chocolate chip cookie |  cranberry nut bars |  linda s toll house pie |
-|  |  |  nestle toll house chocolate chip pie |  nestle toll house chocolate chip pie |  iron skillet apple pie |
-|  |  |  cranberry nut bars |  ghirardelli s ultimate chocolate chip cookie |  world s best chocolate chip cookies |
-| 15105 | crescent city red beans rice crock pot |  savoury couscous |  savoury couscous |  savoury couscous |
-|  |  |  green cilantro rice |  oven baked white rice perfect every time |  oven baked white rice perfect every time |
-|  |  |  oven baked white rice perfect every time |  green cilantro rice |  green cilantro rice |
-|  |  |  voodoo chicken penne |  voodoo chicken penne |  voodoo chicken penne |
-|  |  |  cajun peppered cabbage |  rosemary white beans |  rosemary white beans |
+| 2224 | amazing white trash puff balls | pepperoni chips | pepperoni chips | bacon and cheese cocktail swirls |
+|  |  | hot pepper jelly and cream cheese dip | pizza surprise rolls | pepperoni and cheese crescent roll ups |
+|  |  | pizza surprise rolls | bacon and cheese cocktail swirls | hot pepper jelly and cream cheese dip |
+|  |  | bacon and cheese cocktail swirls | swiss chard and tomato frittata | cream cheese pickapeppa appetizer |
+|  |  | creamy salsa dip | iranian chelo kabob | pepperoni chips |
+| 5106 | kittencal s chicken crescent roll casserole | awesome bacon tomato dip | kittencal s baked potato salad casserole  or cold potato salad | crispy cheddar parmesan chicken breast |
+|  |  | kittencal s baked potato salad casserole  or cold potato salad | cheesy potato hotpot | chicken zucchini casserole |
+|  |  | potato casserole with corn flakes | awesome bacon tomato dip | kittencal s best juicy whole roasted chicken |
+|  |  | the best one bowl hash brown potato casserole | the best one bowl hash brown potato casserole | kittencal s baked potato salad casserole  or cold potato salad |
+|  |  | timberlodge s lumberjack hash browns | potato casserole with corn flakes | cheesy potato hotpot |
+| 11118 | basil walnut pesto | brussels sprouts in garlic butter | brussels sprouts in garlic butter | cheese  pesto and sun dried tomato torta |
+|  |  | jumbo shrimp parmesan | jumbo shrimp parmesan | speedy spinach pesto |
+|  |  | hot buttered garlic noodles | hot buttered garlic noodles | brussels sprouts in garlic butter |
+|  |  | garlic butter   cheese popcorn | garlic butter   cheese popcorn | jumbo shrimp parmesan |
+|  |  | garlic spaghetti sauce | garlic spaghetti sauce | quick   simple pesto  classic pesto recipe  sauce |
+| 12109 | chicken gyros for 2 | feta cheese and bacon stuffed chicken breasts | feta cheese and bacon stuffed chicken breasts | feta cheese and bacon stuffed chicken breasts |
+|  |  | chicken souvlaki wrap | chicken gyros | garlic chicken zucchini stir fry |
+|  |  | chicken gyros | garlic chicken zucchini stir fry | chicken souvlaki wrap |
+|  |  | garlic chicken zucchini stir fry | chicken souvlaki wrap | grilled chicken  red onion  and mint kebabs |
+|  |  | lemon garlic chicken and potatoes | grilled chicken  red onion  and mint kebabs | lemon garlic chicken and potatoes |
+| 13071 | mexican stuffed shells  oamc | stove top tamale pie | black bean and chicken quesadillas | quick homemade chili con carne with beans |
+|  |  | black bean and chicken quesadillas | macaroni chili   oamc | stove top tamale pie |
+|  |  | quick homemade chili con carne with beans | coney island chili sauce for hot dogs | hamburger helper   beef taco   cheese copycat |
+|  |  | macaroni chili   oamc | quick homemade chili con carne with beans | taco tater tots casserole |
+|  |  | coney island chili sauce for hot dogs | stove top tamale pie | black bean and chicken quesadillas |
 

@@ -306,7 +306,7 @@ def main(args):
     at_taste(res, args.report_taste).to_csv(out / "reranking_at_taste.csv", index=False)
     
     s = res[(res.cand_type == "lsh") & (res["mode"] == "mix")
-            & (res.model == "als") & (res.lam == 0.5)]
+            & (res.model == "als") & (res.lam == 0.4)]
     print(s[["cluster", "taste_ret", "gain_mean", "full_rate",
             "same_A_type_k20", "same_B_type_region_k20", "same_C_all_k20"]].round(4).to_string(index=False))
 

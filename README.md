@@ -2,8 +2,6 @@
 
 취향을 맞춘 건강한 레시피 추천 시스템 (아주대학교 SCE331 데이터마이닝 팀 프로젝트)
 
-> 초안이다. "작성 예정"으로 표시한 절은 해당 단계가 끝나면 채운다.
-
 ## Overview
 
 Food.com 레시피와 사용자 상호작용 데이터로, 사용자의 취향에 맞으면서 영양 면에서 더 나은 레시피를 추천한다.
@@ -15,7 +13,8 @@ Food.com 레시피와 사용자 상호작용 데이터로, 사용자의 취향�
 2. MinHash + LSH: 사용자가 좋아한 레시피와 재료 집합이 비슷한 레시피를 후보로 검색한다.
 3. k-means: 태그를 TF-IDF로 바꿔 레시피를 군집화하고, 같은 요리 종류의 대체 후보를 좁힌다.
 4. Matrix factorization: 사용자별 후보 레시피의 취향 점수를 계산한다.
-5. 최종 선택 계획: 같은 군집이고 칼로리 감소 조건을 만족하는 후보에서 사용자 취향 점수가 높은 레시피를 고른다. 감소 비율과 최종 군집 설정은 아직 실험 중이다.
+5. Health score: 후보의 영양 정보로 칼로리 순위, 단백질 밀도, 제한 영양소 밀도를 계산한다.
+6. 최종 선택: 취향 점수 T와 건강 점수 H를 (1 − λ)·T + λ·H로 합쳐 후보의 순위를 정한다. 군집은 같은 군집만 남기거나(hard) 같은 군집에 가산점을 주는(soft) 방식으로 반영한다.
 
 ## Team
 
@@ -24,22 +23,25 @@ Food.com 레시피와 사용자 상호작용 데이터로, 사용자의 취향�
 | 이름 | 학번 | 담당 |
 |---|---|---|
 | 오현성 | 202220719 | 전처리, MinHash + LSH |
-| 장민우 | 작성 예정 | k-means, 발표 |
+| 장민우 | 202220739 | k-means, 발표 |
 | 김수빈 | 202220716 | Matrix factorization, 평가 |
 
 ## Repository layout
 
 ```
-configs/default.yaml     실험 설정 (seed, 경로, 전처리·분할·MinHash·LSH 값)
-src/dmrec/               팀이 작성한 코드 (전처리, MinHash, LSH)
-scripts/                 실행 스크립트 (데이터 다운로드·검증 등)
+configs/default.yaml     공통 실험 설정 (seed, 경로, 전처리·분할·MinHash·LSH 값)
+configs/kmeans.yaml      k-means 설정
+src/dmrec/               팀이 작성한 코드 (전처리, MinHash, LSH, k-means, MF 후보 생성)
+scripts/                 실행 스크립트 (데이터 획득, 전처리, 각 알고리즘의 실행과 평가, 그림)
 tests/                   단위 테스트
+notebooks/               k-means Colab 원본
 data/foodcom/            원본 데이터 (커밋하지 않음, 체크섬만 커밋)
 data/processed/          가공 산출물 (커밋하지 않음)
-reports/tables/          집계 표 (CSV, JSON)
+reports/tables/          집계 표 (CSV, JSON). MF/ 와 evaluate/ 는 MF와 최종 평가 결과
 reports/figures/         보고서용 그림
-docs/                    데이터 출처, 산출물 스키마, 전처리 결정 문서
+docs/                    데이터 출처, 산출물 스키마, 단계별 방법과 결과 문서
 requirements.txt         실행 환경
+requirements-kmeans.txt  k-means 실행 환경
 requirements-dev.txt     검증용 비교 라이브러리
 ```
 
@@ -122,7 +124,7 @@ python3 scripts/preprocess.py   # 약 30초. data/processed/ 에 산출물, repo
 |---|---|---|
 | MinHash + LSH | 재료가 비슷한 레시피를 후보로 검색 | 레시피의 재료 집합 (Jaccard 유사도) |
 | k-means | 같은 요리 종류의 대체 후보를 좁히기 위한 레시피 군집화 | 태그 TF-IDF, A: 음식 종류, B: 음식 종류 + 지역, C: 전체 태그 |
-| Regularized latent-factor matrix factorization (user/item bias 포함) | 사용자별 취향 점수 | 사용자-레시피 상호작용 |
+| Matrix factorization (implicit feedback ALS, 비교용 biased SVD) | 사용자별 취향 점수 | 사용자-레시피 상호작용 |
 
 MinHash와 LSH는 직접 구현한다.
 
@@ -155,12 +157,21 @@ python3 scripts/kmeans_lsh.py      # 기존 lsh_neighbors.csv에 군집표 연�
 
 두 번째 명령은 `data/processed/lsh_neighbors.csv`가 필요하다. 기존 파일이 없으면 위의 MinHash, LSH 생성 단계를 먼저 실행한다.
 
-Matrix factorization 학습과 후보 점수는 다음 스크립트로 만든다.
+Matrix factorization 학습과 후보 점수는 다음 스크립트로 만든다. 모형 비교는 validation으로 한다(기본값). train으로 학습하고 validation 정답을 질의로 쓴다.
 
 ```bash
-python3 scripts/mf_als.py --split test       # ALS 후보 점수
-python3 scripts/mf_svd.py --split test       # biased SVD 후보 점수
+python3 scripts/mf_als.py            # ALS 후보 점수
+python3 scripts/mf_svd.py            # biased SVD 후보 점수
+python3 scripts/mf_svd.py --npos     # 평점 1~3을 학습에 포함한 SVD
 ```
+
+최종 평가는 test로 한다. train과 validation을 합쳐 학습하고 test 정답을 질의로 쓴다.
+
+```bash
+python3 scripts/mf_als.py --split test
+```
+
+두 실행은 같은 파일(`data/processed/MF/scores_als.csv`)에 쓰므로, 아래 평가 스크립트는 직전에 실행한 split의 결과를 읽는다.
 
 ## Evaluation
 
@@ -172,7 +183,7 @@ python3 scripts/test_example.py     # evaluation 설정으로 추천 결과 확�
 
 health score는 총 3가지를 사용한다. (1) 칼로리 순위, (2) 단백질 밀도, (3) 제한 영양소 밀도. 
 
-전체 evaluation은 `scripts/evaluation.py`에서 수행한다. 후보 레시피를 MF 점수와 health score로 재정렬하고, 같은 군집 필터를 적용한 뒤, 추천 리스트의 취향 유지율, 채움률 등을 계산한다. 설정별 결과는 `reports/tables/reranking_sweep.csv`에 저장된다.
+전체 evaluation은 `scripts/evaluation.py`에서 수행한다. 후보 레시피를 MF 점수와 health score로 재정렬하고, 같은 군집 필터를 적용한 뒤, 추천 리스트의 취향 유지율, 채움률 등을 계산한다. 설정별 결과는 `reports/tables/evaluate/reranking_sweep.csv`에 저장된다.
 
 
 
@@ -187,21 +198,47 @@ python3 scripts/lsh_eval.py                  # LSH 설정별 재현율·속도 �
 python3 scripts/lsh_user_hit.py              # 유사 레시피를 추천 후보로 썼을 때의 정답 포함률 (약 1분 30초)
 python3 scripts/kmeans_eval.py               # K-means 점수, 군집 요약, 예시, 그래프, 군집표
 python3 scripts/kmeans_lsh.py                # 같은 군집 필터 적용 후 남는 LSH 후보 수, 기준 레시피 확보율
-python3 scripts/mf_eval.py                   # MF 평가
+python3 scripts/mf_eval.py                   # MF 순위 지표 (ALS). SVD는 --score scores_svd.csv, scores_svd_npos.csv
 python3 scripts/mf_plot.py                   # 그래프
 python3 scripts/evaluation_plot.py           # clustering, λ 변화에 따른 취향-건강 trade-off
 ```
 
-EDA 결과 해설은 [docs/eda.md](docs/eda.md)에 있다. 나머지 표와 그림: 작성 예정
+표는 `reports/tables/`, 그림은 `reports/figures/`에 저장된다. 결과 해설은 [docs/eda.md](docs/eda.md), [docs/minhash.md](docs/minhash.md), [docs/lsh_eval.md](docs/lsh_eval.md), [docs/kmeans.md](docs/kmeans.md), [docs/matrix_factorization.md](docs/matrix_factorization.md), [docs/final_evaluation.md](docs/final_evaluation.md)에 있다.
 
 ## References and external code
 
-[1] B. P. Majumder, S. Li, J. Ni, and J. McAuley, "Generating personalized recipes from historical user preferences," in *Proc. EMNLP*, 2019.
+재사용한 외부 code는 없다. 아래 library를 사용했다.
 
-K-means는 [scikit-learn KMeans](https://scikit-learn.org/1.6/modules/generated/sklearn.cluster.KMeans.html), 태그 벡터는 TfidfVectorizer, 보조 평가는 silhouette_score를 사용했다. scikit-learn은 BSD-3-Clause 라이선스다.
+- MinHash, LSH: 직접 구현. NumPy, SciPy, pandas는 배열 연산, 희소 행렬, 파일 입출력에만 썼다.
+- k-means: [scikit-learn](https://scikit-learn.org/1.6/modules/generated/sklearn.cluster.KMeans.html)의 KMeans, TfidfVectorizer, silhouette_score (BSD-3-Clause).
+- Matrix factorization: [implicit](https://github.com/benfred/implicit)의 AlternatingLeastSquares, [Surprise](https://surprise.readthedocs.io/en/stable/matrix_factorization.html)의 SVD.
 
-[2] A. Drewnowski, “The Nutrient Rich Foods Index helps to identify healthy, affordable foods,” The American Journal of Clinical Nutrition, vol. 91, no. 4, pp. 1095S–1101S, Apr. 2010, doi: 10.3945/ajcn.2010.28450D. 
+[1] B. P. Majumder, S. Li, J. Ni, and J. McAuley, "Generating personalized recipes from historical user preferences," in *Proc. EMNLP-IJCNLP*, 2019, pp. 5976–5982, doi: 10.18653/v1/D19-1613.
+
+[2] C. Trattner and D. Elsweiler, "Investigating the healthiness of internet-sourced recipes: Implications for meal planning and recommender systems," in *Proc. WWW*, 2017, pp. 489–498, doi: 10.1145/3038912.3052573.
+
+[3] J. Leskovec, A. Rajaraman, and J. D. Ullman, *Mining of Massive Datasets*, 3rd ed. Cambridge Univ. Press, 2020.
+
+[4] A. Z. Broder, "On the resemblance and containment of documents," in *Proc. Compression and Complexity of Sequences 1997*, 1997, pp. 21–29.
+
+[5] P. Indyk and R. Motwani, "Approximate nearest neighbors: Towards removing the curse of dimensionality," in *Proc. STOC*, 1998, pp. 604–613, doi: 10.1145/276698.276876.
+
+[6] Y. Koren, R. Bell, and C. Volinsky, "Matrix factorization techniques for recommender systems," *Computer*, vol. 42, no. 8, pp. 30–37, Aug. 2009, doi: 10.1109/MC.2009.263.
+
+[7] Y. Hu, Y. Koren, and C. Volinsky, "Collaborative filtering for implicit feedback datasets," in *Proc. ICDM*, 2008, pp. 263–272, doi: 10.1109/ICDM.2008.22.
+
+[8] N. Hug, "Surprise: A Python library for recommender systems," *J. Open Source Softw.*, vol. 5, no. 52, Art. no. 2174, 2020, doi: 10.21105/joss.02174.
+
+[9] F. Pedregosa *et al.*, "Scikit-learn: Machine learning in Python," *J. Mach. Learn. Res.*, vol. 12, pp. 2825–2830, 2011.
+
+[10] A. Drewnowski, "The Nutrient Rich Foods Index helps to identify healthy, affordable foods," *Amer. J. Clin. Nutr.*, vol. 91, no. 4, pp. 1095S–1101S, Apr. 2010, doi: 10.3945/ajcn.2010.28450D.
+
+전체 참고 문헌은 최종 보고서에 있다.
 
 ## AI-use statement
 
-작성 예정
+본 팀은 2026년 11월 11일~12월 4일 동안 데이터 전처리, MinHash + LSH 알고리즘 구현, 원격 repository 파일 구조 설계, 각자 작성한 보고서들의 결합 초안 생성을 위해 Anthropic Claude(Opus 5.5)를 사용함. 계획 검토에는 OpenAI Codex도 사용함.
+
+도움받은 부분은 src/dmrec/의 전처리·MinHash·LSH code, 관련 scripts/·tests/·docs/, 데이터 체크섬 재확인, 보고서의 결합 초안임.
+
+자신의 컴퓨터에서 스크립트와 테스트 재실행, code와 문서의 수동 검토, 보고서 수치와 reports/tables/ 대조를 통해 출력을 검증함. 제출한 작업에 대한 책임은 본 팀에 있음.
